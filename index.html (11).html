@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>식품위생학 기말고사 마스터 - Duolingo Style</title>
+<style>
+  :root {
+    --green: #58cc02;
+    --green-dark: #46a302;
+    --blue: #1cb0f6;
+    --blue-dark: #1899d6;
+    --red: #ff4b4b;
+    --red-dark: #ea2b2b;
+    --yellow: #ffc800;
+    --yellow-dark: #e5a500;
+    --purple: #ce82ff;
+    --purple-dark: #a568cc;
+    --bg: #f7f7f7;
+    --card: #ffffff;
+    --text: #3c3c3c;
+    --muted: #777777;
+    --border: #e5e5e5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+  
+  /* Header */
+  header {
+    background: var(--card);
+    border-bottom: 2px solid var(--border);
+    padding: 12px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .logo {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--green-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .stats-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 6px 12px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .stat-xp { color: var(--yellow-dark); border-color: #ffe899; background: #fffdf0; }
+  .stat-lv { color: var(--purple-dark); border-color: #ecd6ff; background: #fcf7ff; }
+  .stat-heart { color: var(--red); border-color: #ffd6d6; background: #fff7f7; }
+  .btn-recharge {
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 2px 0 var(--red-dark);
+  }
+  .btn-recharge:active { transform: translateY(2px); box-shadow: none; }
+
+  /* Nav Tabs */
+  .nav-tabs {
+    max-width: 960px;
+    margin: 16px auto 0;
+    padding: 0 20px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+    border-radius: 14px;
+    padding: 10px 16px;
+    font-weight: 800;
+    color: var(--muted);
+    cursor: pointer;
+    transition: 0.15s;
+    font-size: 0.92rem;
+  }
+  .tab-btn.active {
+    border-color: var(--blue);
+    color: var(--blue-dark);
+    background: #eef9ff;
+  }
+
+  /* Container */
+  main {
+    max-width: 960px;
+    width: 100%;
+    margin: 18px auto 60px;
+    padding: 0 20px;
+    flex: 1;
+  }
+
+  /* Filter Bar */
+  .filter-box {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .filter-title { font-weight: 800; font-size: 0.95rem; }
+  .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-pill {
+    padding: 7px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .filter-pill.active {
+    background: #fff8d6;
+    border-color: var(--yellow-dark);
+    color: #7a5600;
+  }
+
+  /* Dungeon Grid */
+  .dungeon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .dungeon-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-bottom-width: 5px;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.15s;
+  }
+  .dungeon-card:hover { transform: translateY(-2px); }
+  .dungeon-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    background: #e8f8da;
+    color: var(--green-dark);
+  }
+  .dungeon-title { font-size: 1.15rem; font-weight: 900; margin-bottom: 6px; }
+  .dungeon-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.45; margin-bottom: 14px; }
+  .dungeon-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .progress-wrap {
+    height: 10px;
+    background: #eee;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--green);
+    transition: width 0.3s;
+  }
+  .btn-primary {
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    border: none;
+    background: var(--green);
+    color: white;
+    font-weight: 900;
+    font-size: 0.98rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--green-dark);
+  }
+  .btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--green-dark); }
+  .btn-blue { background: var(--blue); box-shadow: 0 4px 0 var(--blue-dark); }
+  .btn-blue:active { box-shadow: 0 1px 0 var(--blue-dark); }
+  .btn-purple { background: var(--purple); box-shadow: 0 4px 0 var(--purple-dark); }
+
+  /* Mock Exam Box */
+  .mock-box {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+  }
+  .mock-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 16px 0 20px;
+  }
+  .count-btn {
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+    background: #fff;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .count-btn.active {
+    border-color: var(--purple);
+    background: #f8efff;
+    color: var(--purple-dark);
+  }
+
+  /* Study Session (Concept Cards + Quiz) */
+  .session-box {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 24px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .session-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .btn-close {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    color: var(--muted);
+    cursor: pointer;
+    font-weight: 900;
+  }
+  .session-bar {
+    flex: 1;
+    height: 14px;
+    background: #e5e5e5;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .session-bar-fill {
+    height: 100%;
+    background: var(--green);
+    transition: width 0.25s;
+  }
+
+  /* Concept Card */
+  .concept-card {
+    border: 2px solid #d4efff;
+    background: #f8fcff;
+    border-radius: 18px;
+    padding: 22px;
+  }
+  .concept-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .source-tag {
+    background: #e1f3ff;
+    color: var(--blue-dark);
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .imp-tag {
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .imp-highlight { background: #fff2a6; color: #7a5900; }
+  .imp-underline { background: #e8f8da; color: #2d6a00; }
+  .imp-normal { background: #eeeeee; color: #555; }
+  .concept-title { font-size: 1.25rem; font-weight: 900; margin-bottom: 12px; color: #1b3b5a; }
+  .concept-body { font-size: 0.98rem; line-height: 1.65; white-space: pre-line; color: #2b2b2b; }
+  .concept-tip {
+    margin-top: 14px;
+    padding: 12px;
+    background: #fffbe6;
+    border-left: 4px solid var(--yellow-dark);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #664d00;
+  }
+  .concept-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .btn-sec {
+    padding: 12px 18px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+    background: #fff;
+    font-weight: 800;
+    cursor: pointer;
+    color: var(--text);
+  }
+
+  /* Quiz UI */
+  .q-type-badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #f0e6ff;
+    color: var(--purple-dark);
+    margin-bottom: 10px;
+  }
+  .q-text {
+    font-size: 1.18rem;
+    font-weight: 900;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  .choices-list { display: flex; flex-direction: column; gap: 10px; }
+  .choice-btn {
+    text-align: left;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+    background: #fff;
+    font-size: 0.96rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.12s;
+  }
+  .choice-btn:hover:not(:disabled) { background: #f3faff; border-color: var(--blue); }
+  .choice-btn.selected { background: #e6f6ff; border-color: var(--blue); color: var(--blue-dark); }
+  .choice-btn.correct { background: #e4f9d4; border-color: var(--green); color: var(--green-dark); }
+  .choice-btn.wrong { background: #ffe3e3; border-color: var(--red); color: var(--red-dark); }
+
+  /* Matching */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .match-col { display: flex; flex-direction: column; gap: 10px; }
+  .match-item {
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-align: center;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .match-item.selected { border-color: var(--blue); background: #e6f6ff; }
+  .match-item.matched { border-color: var(--green); background: #e4f9d4; color: var(--green-dark); opacity: 0.7; cursor: default; }
+  .match-item.shake { animation: shake 0.3s; border-color: var(--red); background: #ffe3e3; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  /* Text / Essay Input */
+  .text-input, .essay-input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    outline: none;
+  }
+  .text-input:focus, .essay-input:focus { border-color: var(--blue); }
+  .essay-input { min-height: 110px; resize: vertical; line-height: 1.5; }
+
+  /* Feedback Panel */
+  .feedback-panel {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 16px;
+    display: none;
+  }
+  .feedback-panel.show { display: block; }
+  .feedback-panel.ok { background: #e7f9d9; border: 2px solid var(--green); }
+  .feedback-panel.no { background: #ffe6e6; border: 2px solid var(--red); }
+  .fb-title { font-size: 1.08rem; font-weight: 900; margin-bottom: 8px; }
+  .fb-detail { font-size: 0.92rem; line-height: 1.55; white-space: pre-line; }
+  .essay-rubric {
+    margin-top: 10px;
+    background: rgba(255,255,255,0.85);
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  /* Study Memo Accordion inside Question Card */
+  .memo-section {
+    margin-top: 16px;
+    border-top: 1px dashed var(--border);
+    padding-top: 12px;
+  }
+  .memo-toggle {
+    background: #f4f4f4;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    color: #444;
+  }
+  .memo-drawer {
+    display: none;
+    margin-top: 10px;
+  }
+  .memo-drawer.open { display: block; }
+  .memo-textarea {
+    width: 100%;
+    min-height: 76px;
+    padding: 10px;
+    border: 2px solid #ffe082;
+    background: #fffdf5;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    resize: vertical;
+  }
+  .memo-saved-msg {
+    font-size: 0.78rem;
+    color: var(--green-dark);
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  /* Wrong Note & Memo List */
+  .note-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 12px;
+  }
+  .note-q { font-weight: 900; font-size: 1rem; margin-bottom: 6px; }
+  .note-a { color: var(--green-dark); font-weight: 800; font-size: 0.92rem; margin-bottom: 6px; }
+  .note-exp { color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff;
+    border-radius: 22px;
+    padding: 24px;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="switchTab('dungeons')">🧪 식품위생학 기말 마스터</div>
+    <div class="stats-bar">
+      <div class="stat-pill stat-lv">🏆 Lv.<span id="ui-lv">1</span></div>
+      <div class="stat-pill stat-xp">⚡ <span id="ui-xp">0</span> XP</div>
+      <div class="stat-pill stat-heart">
+        ❤️ <span id="ui-hearts">5</span>/5
+        <button class="btn-recharge" onclick="openHeartModal()">+ 충전</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="nav-tabs" id="main-nav">
+  <button class="tab-btn active" data-tab="dungeons" onclick="switchTab('dungeons')">🏰 단원별 던전 (6개)</button>
+  <button class="tab-btn" data-tab="mock" onclick="switchTab('mock')">🎲 무제한 랜덤 모의고사</button>
+  <button class="tab-btn" data-tab="wrong" onclick="switchTab('wrong')">📕 오답노트 (<span id="ui-wrong-count">0</span>)</button>
+  <button class="tab-btn" data-tab="memos" onclick="switchTab('memos')">📝 내 학습 메모장 (<span id="ui-memo-count">0</span>)</button>
+</div>
+
+<main id="app-main"></main>
+
+<!-- Heart Recharge Modal -->
+<div class="modal-backdrop" id="heart-modal">
+  <div class="modal-card">
+    <h3 style="font-size:1.2rem; font-weight:900; margin-bottom:8px;">❤️ 하트 긴급 충전소</h3>
+    <p style="font-size:0.9rem; color:var(--muted); margin-bottom:14px;">문제 풀이 도중에도 하트를 충전해 흐름을 이어갈 수 있어요!</p>
+    <div id="mini-quiz-area" style="background:#f8f9fa; padding:14px; border-radius:14px; margin-bottom:14px;"></div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn-primary" onclick="instantRefillHearts()">⚡ 즉시 풀충전 (+5 ❤️)</button>
+      <button class="btn-sec" onclick="closeHeartModal()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================== 1. CURRICULUM DATA (6 UNITS + 140+ QUESTIONS) =====================
+const UNITS = [
+  {
+    id: 'u1',
+    badge: 'UNIT 1 · 교수님 힌트 직격',
+    title: '자가테스트 핵심 마스터 (1~70번)',
+    desc: '교수님이 직접 힌트로 주신 자가테스트 70문항의 교수님 정답과 함정 포인트를 완벽하게 암기합니다.',
+    cards: [
+      {
+        source: '자가테스트 p.1 (1~6번)',
+        imp: 'highlight',
+        title: '감염병 3대 조건 & 주요 경구감염병',
+        body: '• 감염병 발생 3대 요소: 감염원(병원체·병원소), 감염경로, 감수성(숙주)\n• 경구감염병(소화기계감염병): 음식·물을 통해 입으로 감염. 적은 균량으로도 2차 감염이 잘 일어남 (대표: 장티푸스, 콜레라, 세균성 이질)\n• A형 간염 바이러스: 제2급 법정감염병, 오염된 물·날것/덜 익힌 어패류 섭취로 발생\n• 콜레라: 쌀뜨물 같은 심한 설사와 구토, 탈수가 주증상',
+        tip: '💡 교수님 힌트: A형 간염과 E형 간염이 경구감염 간염! 자가테스트 5번 "도형 간염"은 E형 간염의 오타입니다.'
+      },
+      {
+        source: '자가테스트 p.1 (7~15번)',
+        imp: 'highlight',
+        title: '인수공통감염병 & 진단검사',
+        body: '• 탄저: 사후 혈액 응고 불량, 비장 부종 특징\n• 브루셀라증(파상열): 비살균 우유·유제품 섭취, 물결열 유발\n• 인간광우병(vCJD) / 광우병(BSE): 변형 프리온 단백질이 뇌에 스펀지 모양 구멍 형성\n• 렙토스피라증: 쥐 등의 분변·소변 오염 물·흙 통해 감염, 고열·황달·신장기능 저하\n• 소결핵 진단: 투베르쿨린 반응검사 (치료·예방주사가 아닌 피내반응 예방검사!)\n• 돈단독증: 돼지 피부에 붉은빛 마름모꼴 병변·패혈증·관절염',
+        tip: '💡 투베르쿨린 반응검사는 예방접종이 아니라 감염 여부를 확인하는 진단검사입니다!'
+      },
+      {
+        source: '자가테스트 p.1~2 (16~35번)',
+        imp: 'highlight',
+        title: '매개 모기 · 기생충 · 가주성 쥐',
+        body: '• 매개 모기: 말라리아(얼룩날개모기속/학질모기), 일본뇌염(작은빨간집모기), 말레이사상충(토고숲모기)\n• 모기 발육: 완전변태(알→유충[장구벌레]→번데기→성충)\n• 흡충류(제1→제2중간숙주): 간흡충(쇠우렁이→참붕어·잉어), 폐흡충(다슬기→민물게·가재), 요코가와흡충(다슬기→은어)\n• 조충류·선충류: 무구조충(쇠고기, 갈고리 없음), 유구조충(돼지고기, 갈고리 있음), 광절열두조충(물벼룩→연어·송어, 비타민 B12 결핍), 고래회충(아니사키스, 바다생선), 선모충(멧돼지·돼지 근육), 구충(흡혈·빈혈), 요충(항문 산란·가려움)',
+        tip: '💡 시궁쥐(하층부, 뚱뚱, 꼬리 짧음, 귀 작음) vs 지붕쥐(천장, 날씬, 꼬리 김, 귀 큼) 구분 필수!'
+      },
+      {
+        source: '자가테스트 p.3~4 (36~60번)',
+        imp: 'underline',
+        title: '식품첨가물 · 방사선조사 · GMO · 시설기준',
+        body: '• ADI(1일 섭취허용량): 평생 매일 먹어도 해가 없는 체중 1kg당 하루 섭취량 (만성독성시험 NOEL ÷ 100)\n• LD50(반수치사량): 급성독성시험에서 시험동물 50%가 사망하는 양\n• 보존료: 프로피온산(빵·양과자 곰팡이/로프 억제), 안식향산(청량음료·잼)\n• 기타 첨가물: 토코페롤(천연 항산화제), 아질산나트륨(발색제, 보툴리누스 억제), 소포제(규소수지), 구연산(산미료), 피막제\n• 방사선조사: 발아억제, 살충, 살균 / GMO 표시제 & Non-GMO 표시\n• 주방 시설(교수님 정답 기준): 내수성·불침투성 재질, 조명 200Lux 이상, 온도계는 외부·눈높이에서 확인 쉬운 곳, 방충망 30mesh, 창 면적 20~30%',
+        tip: '💡 교수님 답안 주의: 주방 조명 200Lux 이상, 창 면적 20~30%, 온도계는 눈높이/외부에서 보기 쉬운 곳!'
+      },
+      {
+        source: '자가테스트 p.4~5 (61~70번)',
+        imp: 'highlight',
+        title: '위생곤충 & HACCP 7원칙 핵심',
+        body: '• 빈대 특수 생식기관: 베레제 기관(베를레제 기관) - 암컷 복부 체벽에서 정자 일시 보관\n• 얼룩날개모기(학질모기): 휴지·흡혈 시 머리·가슴·배가 일직선으로 45°~90° 비스듬히 앉음\n• HACCP: 위해요소분석(HA) + 중요관리점(CCP)\n• 공정흐름도 현장확인(현장검증): 계획 적용 전 실제 공정과 일치하는지 현장 검증\n• 위해요소 3분류: 생물학적(B), 화학적(C), 물리적(P)\n• 핵심 용어: CCP(중요관리점) → CL(한계기준: 최대/최소 정량 기준) → 모니터링(지속 관찰·측정) → 개선조치(이탈 시 정상화) → 검증(효과적 작동 정기 평가)',
+        tip: '💡 HACCP 7원칙 순서(위-중-한-모-개-검-문)와 각 단계 정의를 1:1로 연결하세요.'
+      }
+    ]
+  },
+  {
+    id: 'u2',
+    badge: 'UNIT 2 · 6장 강의안',
+    title: '식품과 감염병 (법정감염병·경구·인수공통)',
+    desc: '감염병 발생 6요소, 법정감염병 1~4급 분류, 경구감염병 vs 식중독 차이, 9대 인수공통감염병을 학습합니다.',
+    cards: [
+      {
+        source: '6장 p.3~4',
+        imp: 'highlight',
+        title: '감염병 발생의 3대 조건과 6개 과정',
+        body: '• 3대 조건: ① 감염원(병원체·병원소) ② 감염경로 ③ 감수성(숙주)\n• 감염병 발생 과정 6요소 순서:\n  1. 병원체 → 2. 병원소(환자, 보균자, 동물·무생물) → 3. 병원소로부터 탈출 → 4. 전파(직접/간접) → 5. 새로운 숙주로 침입 → 6. 감수성 숙주의 감염',
+        tip: '💡 6요소 중 하나라도 고리를 끊으면 감염병 예방이 가능합니다.'
+      },
+      {
+        source: '6장 p.5~6',
+        imp: 'underline',
+        title: '법정감염병 1~4급 분류 및 신고기한',
+        body: '• 제1급(17종): 생물테러·치명률 높음, 음압격리 필요 → 즉시 신고 (탄저, 페스트, 보툴리눔독소증, 야토병, 에볼라 등)\n• 제2급(21종): 전파가능성 고려 격리 필요 → 24시간 이내 신고 (결핵, 수두, 홍역, 콜레라, 장티푸스, 파라티푸스, 세균성이질, 장출혈성대장균, A형간염 등)\n• 제3급(27종): 계속 감시 필요 → 24시간 이내 신고 (파상풍, B·C형간염, 일본뇌염, 말라리아, 비브리오패혈증, 브루셀라증, 렙토스피라증, CJD/vCJD 등)\n• 제4급(22종): 표본감시 활동 → 7일 이내 신고 (인플루엔자, 회충·편충·요충·간흡충·폐흡충증, 장관감염증 등)',
+        tip: '💡 1~3급은 전수감시, 4급만 표본감시(7일 이내)입니다!'
+      },
+      {
+        source: '6장 p.8',
+        imp: 'highlight',
+        title: '경구감염병 vs 세균성 식중독 핵심 비교',
+        body: '• 식품의 역할: 경구감염병(운반매체) vs 식중독(증식매체)\n• 감염균량: 경구감염병(극소 미량, 약 10³ 이하) vs 식중독(다량, 약 10⁶ 이상)\n• 병원균 독력: 경구감염병(강함) vs 식중독(약함)\n• 2차 감염: 경구감염병(빈번) vs 식중독(거의 없음, 종말감염)\n• 잠복기·증상: 경구감염병(길고 장기간) vs 식중독(짧고 일과성)\n• 면역성·격리: 경구감염병(있음) vs 식중독(없음)',
+        tip: '💡 시험 단골 비교표! "운반매체 / 소량 감염 / 2차 감염 빈번 / 면역성 있음 = 경구감염병"'
+      },
+      {
+        source: '6장 p.11~20',
+        imp: 'underline',
+        title: '주요 경구감염병별 특징 포인트',
+        body: '• 장티푸스(Salmonella typhi): 여름철(8~9월), 잠복기 1~2주, 40℃ 고열·장미진(붉은 발진)\n• 콜레라(Vibrio cholerae): 쌀뜨물 설사, 심한 탈수, El Tor형·고전형\n• 세균성 이질(Shigella): 10세 이하 어린이 다발, 고열·잦은 설사\n• 폴리오(소아마비): 신경친화성 바이러스, 사지마비, 생 세이빈 백신 예방\n• 바이러스성 간염: A·E형(경구감염), B·C·D형(혈액감염). C형 간염은 만성화율 높고 예방백신 없음!\n• 성홍열: 딸기혀, 붉은 발진 / 디프테리아: 목젖 점막 흰색 위막, 톡소이드 접종',
+        tip: '💡 B형 간염은 백신이 있지만 C형 간염은 예방백신이 없다는 점 꼭 기억하세요.'
+      },
+      {
+        source: '6장 p.21~32',
+        imp: 'highlight',
+        title: '인수공통감염병 9종 핵심 요약',
+        body: '• 결핵(우형 결핵균): 비살균 우유 통해 유아 경구감염, 투베르쿨린 검사\n• 탄저(Bacillus anthracis): 피부·폐·장탄저, 사후 혈액 응고 불량·비장 부종\n• 브루셀라증: 산양형(B. melitensis)·우형(B. abortus)·돈형(B. suis), 가축 유산, 사람 파상열\n• 돈단독증: 돼지 붉은 마름모꼴 병변·패혈증\n• 야토병: 산토끼·설치류, 가죽 벗길 때 경피감염\n• 렙토스피라증: 9~11월 추수기 농부, 쥐 오줌 오염 물·흙, 황달·신장장애\n• 비저: 말 전염병, Mallein skin test 진단\n• 리스테리아증: 저온 증식, 임산부 유산·신생아 뇌수막염\n• 광우병(BSE): 변형 프리온 단백질, 골육분 사료 원인',
+        tip: '💡 비저 = 말(Mallein test), 돈단독 = 돼지(마름모 병변), 야토병 = 산토끼!'
+      }
+    ]
+  },
+  {
+    id: 'u3',
+    badge: 'UNIT 3 · 7장 강의안',
+    title: '기생충과 위생동물',
+    desc: '채소·육류·어패류 매개 기생충의 중간숙주와 쥐·파리·바퀴·진드기·모기·빈대·벼룩의 형태와 구제를 다룹니다.',
+    cards: [
+      {
+        source: '7장 p.4~9',
+        imp: 'underline',
+        title: '채소류 매개 기생충 5종',
+        body: '• 회충: 장내 선충 중 최대(20~35cm), 충란 75℃ 1초·65℃ 10분 사멸, 인분 비료 금지\n• 십이지장충(구충): 하루 0.2mL 흡혈 → 철분 결핍성 빈혈, 경구 및 경피 침입(맨발 주의)\n• 편충: 맹장 부위 기생, 주로 무증상이라 구충 어려움\n• 요충: 암컷이 야간에 항문 주위 산란 → 심한 소양증(가려움), 가족 동시 구충 필수\n• 동양모양선충: 한국·일본 다발, 대부분 무증상',
+        tip: '💡 십이지장충 = 흡혈·빈혈·경피감염 / 요충 = 밤에 항문 산란·가려움·가족 동시 치료!'
+      },
+      {
+        source: '7장 p.10~20',
+        imp: 'highlight',
+        title: '육류 & 어패류 매개 기생충 총정리 (표 7-2)',
+        body: '• 쇠고기: 무구조충(민촌충, 갈고리 X, 흡반 4개)\n• 돼지고기: 유구조충(갈고리촌충, 갈고리 22~33개), 선모충(횡문근 피낭유충, 근육통·발열)\n• 간흡충(간디스토마): 제1 왜우렁이(쇠우렁이) → 제2 담수어(참붕어·잉어)\n• 폐흡충(폐디스토마): 제1 다슬기 → 제2 갑각류(민물게·가재), 객혈·폐결핵 유사 증상\n• 요코가와흡충(장흡충): 제1 다슬기 → 제2 은어·붕어\n• 광절열두조충(긴촌충): 제1 물벼룩 → 제2 연어·송어·농어 (비타민 B12 결핍)\n• 유극악구충: 제1 물벼룩 → 제2 가물치·메기 (머리에 가시)\n• 고래회충(아니사키스): 제1 크릴새우 → 제2 고등어·오징어·아나고 등 해산어 (위장벽 침입)',
+        tip: '💡 제1중간숙주 암기: 간흡충(우렁이) / 폐·요코가와(다슬기) / 광절·유극(물벼룩) / 고래회충(크릴새우)!'
+      },
+      {
+        source: '7장 p.22~26',
+        imp: 'highlight',
+        title: '가주성 쥐 3종 형태 비교 & 구제',
+        body: '• 시궁쥐(집쥐): 가장 큼(400~500g), 꼬리가 몸길이보다 짧음, 귀 작음, 마루밑·하수구 서식\n• 지붕쥐(곰쥐): 날씬함, 꼬리가 몸길이보다 김, 귀 큼, 천장·다락 서식, 고층 이동 능함\n• 생쥐: 아주 작음(20g), 꼬리≒몸길이, 일반가옥~고층 상층부 서식\n• 습성: 색맹(시각 나쁨), 청각·후각·촉각 발달, 생후 2주부터 갉는 습성\n• 매개 질병: 렙토스피라증, 서교증, 페스트, 발진열, 살모넬라\n• 구제: 환경개선(먹이·둥지 제거), 살서제(와파린 등)',
+        tip: '💡 꼬리가 몸보다 길면 지붕쥐, 짧으면 시궁쥐!'
+      },
+      {
+        source: '7장 p.26~35',
+        imp: 'underline',
+        title: '곤충 변태 · 파리 · 바퀴 · 진드기',
+        body: '• 불완전변태(알→유충[약충]→성충): 이, 바퀴, 빈대, 진드기 (번데기 없음!)\n• 완전변태(알→유충→번데기→성충): 모기, 파리, 벼룩, 나방\n• 가주성 바퀴 4종: 독일바퀴(가장 작음 1~1.5cm, 전흉배판 흑색 2줄 종대), 이질바퀴(가장 큼 3.5~4cm, 남부지방), 검정바퀴(강한 광택), 일본바퀴(암컷 날개 짧음)\n• 진드기 번식 3대 요소: 온도(20℃ 이상), 수분(상대습도 75~85%, 먹이수분 15~20%), 영양\n• 진드기 구제: 수분 10% 이하·습도 60% 이하 보관, 60℃ 5분 열처리 사멸',
+        tip: '💡 불완전변태 4총사: "이·바·빈·진" (이, 바퀴, 빈대, 진드기)'
+      },
+      {
+        source: '7장 p.38~44',
+        imp: 'highlight',
+        title: '기타 위생곤충 (이·모기·깔따구·빈대·벼룩·독나방)',
+        body: '• 이(몸니): 발진티푸스, 재귀열 매개\n• 모기: 흡혈 1차 유인요인은 탄산가스(CO₂). 학질모기(얼룩날개모기)는 앉을 때 표면과 45~90° 일직선 자세, 보통모기(작은빨간집모기 등)는 수평 자세\n• 깔따구(모기붙이): 질병을 매개하지 않는 불쾌곤충(Nuisance), 알레르기 유발\n• 빈대: 암컷 제4복판 홈에 정자 보관 기관인 "베레제기관" 보유\n• 벼룩(쥐벼룩): 흑사병(페스트), 발진열 매개 (몸길이 100배 점프)\n• 독나방: 유충의 독침털(독모)이 피부염·가려움 유발',
+        tip: '💡 빈대 = 베레제기관, 깔따구 = 질병 비매개 불쾌곤충, 모기 1차 유인 = CO₂!'
+      }
+    ]
+  },
+  {
+    id: 'u4',
+    badge: 'UNIT 4 · 8장 강의안',
+    title: '식품첨가물 (안전성·ADI·종류별 기능)',
+    desc: '지정현황(618종), 독성시험 8단계, ADI 산출, 보존료·산화방지제·조미료·감미료·착색료·발색제 등을 익힙니다.',
+    cards: [
+      {
+        source: '8장 p.1~10',
+        imp: 'highlight',
+        title: '식품첨가물 정의 · 독성시험 · ADI 산출',
+        body: '• 우리나라 지정 현황: 618개 품목 (2022년 기준)\n• 독성시험 흐름: 급성(1회 투여, LD50 산출, 낮을수록 독성 강함) → 아급성(1~3개월) → 아만성(보통 90일, 표적장기·축적성 파악) → 만성(장기간, 최대무작용량 NOEL 도출)\n• 기타 시험: 유전독성(돌연변이), 최기형성(임신동물 기형), 발암성, 번식독성\n• 1일 섭취허용량(ADI) = 최대무작용량(NOEL) ÷ 안전계수(100)\n  * 안전계수 100 = 종간 차이(10배) × 인간 내 개인차(10배)',
+        tip: '💡 LD50은 낮을수록 독성이 강하고, ADI는 NOEL을 100으로 나눈 값입니다!'
+      },
+      {
+        source: '8장 p.14~19',
+        imp: 'underline',
+        title: '보존료 · 살균제 · 산화방지제(상승제)',
+        body: '• 보존료: 살균보다 정균작용, pH가 낮을수록(산성) 효과 큼\n  - 종류: 데히드로초산, 소르빈산, 안식향산(청량음료·잼), 파라옥시안식향산 에스테르, 프로피온산(빵·양과자 곰팡이·로프 억제)\n• 살균제: 차아염소산나트륨, 차아염소산수, 고도표백분 (최종식품 완성 전 제거)\n• 산화방지제(항산화제): 유도기 이전에 첨가해 연장\n  - 수용성: 아스코르빈산(비타민C), 에리쏘르빈산\n  - 지용성: 토코페롤(비타민E, 천연), BHA, BHT, 몰식자산프로필\n  - 상승제(효력증강제): 구연산, 말레인산, 폴리인산염 (자신은 항산화력 없으나 효과 증대)',
+        tip: '💡 빵 보존료 = 프로피온산 / 음료·잼 보존료 = 안식향산 / 천연 항산화제 = 토코페롤!'
+      },
+      {
+        source: '8장 p.20~23',
+        imp: 'normal',
+        title: '조미료 · 산미료 · 감미료 감미도',
+        body: '• 핵산계 조미료: 5\'-이노신산2나트륨(가쓰오부시 감칠맛), 5\'-구아닐산2나트륨(표고버섯 감칠맛)\n• 아미노산계 조미료: L-글루타민산나트륨(MSG, 다시마 감칠맛), 타우린(오징어·문어)\n• 유기산계 조미료: 호박산(조개류 정미성분), 구연산3나트륨\n• 산미료: 구연산(감귤류, 부드러운 신맛), 빙초산, 주석산, 사과산, 글루코노델타락톤\n• 인공감미료 감미도(설탕=1 기준): 사카린나트륨(500배), 아스파탐(180~200배), 글리실리진산2나트륨(200배), 수크랄로스, 아세설팜칼륨',
+        tip: '💡 감칠맛 3대장: 다시마(글루타민산) · 가쓰오부시(이노신산) · 표고버섯(구아닐산)!'
+      },
+      {
+        source: '8장 p.24~28',
+        imp: 'highlight',
+        title: '착색료 · 착향료 · 발색제(아질산나트륨)',
+        body: '• 알루미늄레이크: 수용성 타르색소에 알루미늄염을 결합해 물에 불용성으로 만든 색소\n• 비타르계 천연물 색소: 베타카로틴, 수용성 안나토, 이산화티타늄, 삼이산화철(바나나·곤약만 사용), 동클로로필린나트륨(Mg을 Cu로 치환), 카르민(코치닐)\n• 착향료 4종: 분말향료, 수상향료(에센스), 유화향료(cloudy), 유성향료(오일)\n• 발색제(아질산나트륨): 미오글로빈·헤모글로빈과 결합 → 니트로소미오글로빈 생성(선홍색 고정). 보툴리누스균 억제 효과도 있으나 2급 아민과 반응 시 발암물질(N-nitrosamine) 생성 우려!',
+        tip: '💡 아질산나트륨 = 선홍색 발색 + 보툴리누스균 억제 + 니트로사민 생성 주의!'
+      },
+      {
+        source: '8장 p.29~33',
+        imp: 'underline',
+        title: '기타 식품첨가물 10종 (표 사용기준)',
+        body: '• 팽창제: 천연(효모) / 합성(탄산염, 암모늄염)\n• 품질개량제(결착제): 인산염·중합인산염 (어육연제품 탄력·보수성 증대)\n• 피막제: 과실·채소 호흡억제·수분증발 방지 (초산비닐수지, 몰포린지방산염)\n• 껌 기초제: 폴리이소부틸렌, 초산비닐수지, 에스테르검\n• 소포제: 거품 제거 → 규소수지 (식품 1kg당 0.05g 이하)\n• 용제: 글리세린, 프로필렌글리콜 / 호료: 점착성·유화안정성 증가\n• 추출제: 식용유지 추출용 → 헥산(Hexane)만 허용\n• 이형제: 빵틀 분리용 → 유동파라핀',
+        tip: '💡 소포제=규소수지(0.05g/kg 이하), 추출제=헥산만 허용, 이형제=유동파라핀!'
+      }
+    ]
+  },
+  {
+    id: 'u5',
+    badge: 'UNIT 5 · 9장 강의안',
+    title: '식품의 방사선 조사와 유전자변형식품(GMO)',
+    desc: '흡수선량(kGy)별 목적과 규제, 실질적 동등성 평가, 한국 GMO 표시기준과 Non-GMO 요건을 정복합니다.',
+    cards: [
+      {
+        source: '9장 p.1~3',
+        imp: 'highlight',
+        title: '방사선 조사의 개념 & 선량별 이용목적',
+        body: '• 방사선조사: 감마선·전자선·X선 등을 쬐어 식품의 생물학적 변화를 억제해 보존성을 높이는 기술 (권장 10 kGy 이하)\n• 단위 Gy(Gray): 물질 1kg이 방사선으로부터 1J의 에너지를 흡수할 때의 선량\n• 선량별 목적 (표 9-1):\n  - 저선량(1.0 kGy 이하): 발아억제(0.05~0.15 kGy: 감자·양파·마늘), 해충·기생충 방제(0.15~0.50), 성숙지연(0.50~1.0)\n  - 중선량(1~10 kGy): 병원균·부패균 살균(1.0~7.0 kGy), 가공특성 개선(2.0~7.0)\n  - 고선량(10 kGy 이상): 멸균(30~50 kGy: 환자식 등), 향신료 살균(10~50)',
+        tip: '💡 발아억제는 아주 낮은 저선량(0.05~0.15 kGy)만으로도 가능합니다!'
+      },
+      {
+        source: '9장 p.4~7',
+        imp: 'underline',
+        title: '방사선 조사 문제점 & 국내 법적 규제',
+        body: '• 문제점: 영양소 파괴(비타민 C 손실), 유도 방사능 가능성, 반복 조사 시 잔류 미생물 내성 증가\n• 국내 규제 4가지:\n  1. 선원·선종: 코발트-60(⁶⁰Co)의 감마선만 허용\n  2. 재조사 금지: 조사식품을 원료로 제조·가공한 식품을 다시 조사 금지\n  3. 마크 표시: 방사선 조사 식품 마크(라두라)를 용기에 5cm 이상 크기로 표시\n  4. 목적 제한: 발아억제, 살충·살균, 숙도 조절 목적에 한해 사용',
+        tip: '💡 숫자 암기: 선원 ⁶⁰Co 감마선, 마크 크기 5cm 이상, 재조사 절대 금지!'
+      },
+      {
+        source: '9장 p.8~10',
+        imp: 'underline',
+        title: '유전자변형식품(GMO) 정의 & 실질적 동등성',
+        body: '• GMO: 생명공학기술을 활용해 재배·육성된 농·축·수산물을 원재료로 제조·가공한 식품\n• 안전성 평가 기본원칙: OECD, WHO/FAO 기준 도입\n• 실질적 동등성 평가법: 기존 일반 육종 식품과 영양소, 영양억제인자, 독소 등 구성성분을 비교 평가\n  - 차이가 없거나 작을 경우 → 위해성 없는 것으로 판단\n  - 차이가 클 경우 → 독성·알레르기 등 추가 위해평가 실시',
+        tip: '💡 실질적 동등성 평가 = 기존 식품과 비교해 차이가 없으면 안전하다고 보는 원칙!'
+      },
+      {
+        source: '9장 p.11~14',
+        imp: 'highlight',
+        title: '한국 GMO 표시기준 & Non-GMO 표시 요건',
+        body: '• 한국 식용 승인 및 GMO 표시대상 6종: 대두(콩), 옥수수, 면화, 사탕무, 카놀라, 알팔파\n• 표시 대상 기준: 제조·가공 후에도 유전자변형 DNA 또는 단백질이 남아있는 식품 (유지류·당류 등 고도정제 제품은 표시 제외)\n• 비의도적 혼입치: 한국 3% 이하 (일본 5%, 미국 5%, 호주 1%, EU 0.9%) + 구분유통증명서 등 구비 시 표시 면제\n• Non-GMO 표시(한국): GMO 표시대상 6종 중 GMO를 쓰지 않고 해당 원재료 함량 50% 이상 또는 1순위 사용 시 가능 (※ 비의도적 혼입치 불인정 = 0%여야 함!)',
+        tip: '💡 한국 GMO 6종(대·옥·면·사·카·알), GMO 비의도적 혼입치 3%, Non-GMO는 비의도적 혼입 불인정!'
+      },
+      {
+        source: '9장 p.12',
+        imp: 'normal',
+        title: 'GMO 표시방법 및 위반 시 처분',
+        body: '• 표시 활자: 10포인트 이상 활자로 바탕색과 구별되는 색깔로 선명 표시\n• 표시 문구: "유전자변형 ○○", "유전자변형 ○○ 포함", "유전자변형 ○○ 포함가능성 있음"\n• 국내식품은 포장지 인쇄, 수입식품은 떨어지지 않는 스티커 부착 가능\n• 처벌 기준: 미표시(3년 이하 징역/3천만원 이하 벌금), 허위표시(5년 이하 징역/5천만원 이하 벌금)',
+        tip: '💡 활자 크기 10포인트 이상! 허위표시가 미표시보다 처벌이 무겁습니다.'
+      }
+    ]
+  },
+  {
+    id: 'u6',
+    badge: 'UNIT 6 · 10~11장 강의안',
+    title: 'HACCP 7원칙 12절차 & 제조·가공시설 위생',
+    desc: 'HACCP 준비 5단계+7원칙, 위해요소(B/C/P) 평가, CCP 한계기준, 검증 분류, 작업장 수치 기준을 마무리합니다.',
+    cards: [
+      {
+        source: '10장 p.3~6',
+        imp: 'highlight',
+        title: 'HACCP 정의 & 7원칙 12절차 순서',
+        body: '• HACCP = 위해요소분석(HA) + 중요관리점(CCP), 식품위생법 제32조의2에 근거\n• 사전 예방적·전 공정 관리 체계 (종전 최종제품 위주 사후관리와 대비)\n• [준비단계 5절차]\n  ① HACCP 팀 구성 → ② 제품설명서 작성 → ③ 사용목적 확인 → ④ 공정흐름도 작성 → ⑤ 공정흐름도 현장 확인\n• [HACCP 7원칙 (6~12절차)]\n  ⑥ 위해요소분석(원칙1) → ⑦ 중요관리점[CCP] 결정(원칙2) → ⑧ 한계기준[CL] 설정(원칙3) → ⑨ 모니터링 체계 확립(원칙4) → ⑩ 개선조치 방법 설정(원칙5) → ⑪ 검증절차 설정(원칙6) → ⑫ 문서화 및 기록유지(원칙7)',
+        tip: '💡 준비 5단계 마지막이 "공정흐름도 현장 확인"이고, 바로 이어서 원칙1(위해요소분석)이 시작됩니다!'
+      },
+      {
+        source: '10장 p.11~16',
+        imp: 'underline',
+        title: '위해요소 3분류(B/C/P) & 학교급식 CCP 한계기준',
+        body: '• B(생물학적): 리스테리아, O157:H7, 살모넬라, 보툴리눔, 노로바이러스 등\n• C(화학적): 중금속, 잔류농약, 항생물질, 기준초과 첨가물, 곰팡이독소, 히스타민\n• P(물리적): 유리조각, 금속성 이물(심각성 높음), 돌·모래(보통), 머리카락·비닐(낮음)\n• 학교급식 주요 한계기준:\n  - 검수: 냉장 10℃ 이하(생선·육류 5℃ 이하), 냉동 -18℃ 이하\n  - 생채소·과일 소독: 유효염소농도 100~130ppm 5분 침지\n  - 가열조리: 중심온도 75℃(패류 85℃) 1분 이상\n  - 배식: 열장 57℃ 이상 유지 또는 조리 후 2시간 이내 배식',
+        tip: '💡 가열 중심온도 75℃(패류 85℃) 1분 이상, 채소 소독 100~130ppm 5분!'
+      },
+      {
+        source: '10장 p.21~23',
+        imp: 'underline',
+        title: 'HACCP 검증(Verification)의 분류 & 의무적용 대상',
+        body: '• 검증 주체별: 내부검증(자체 검증원) / 외부검증(정부·식약처 연 1회 등 제3자)\n• 검증 주기별:\n  - 최초검증: 최초 현장 적용 시 계획의 유효성 평가(Validation)\n  - 일상검증: 일상 기록문서 검토 확인\n  - 특별검증: 새로운 위해정보·제품특성·공정 변동·문제 발생 시\n  - 정기검증: 정기적 시스템 적절성 재평가\n• 의무적용 대상 예: 어묵·어육소시지, 냉동피자·만두·면류, 과자·캔디·빵·떡류, 빙과, 음료(다류·커피 제외), 레토르트, 배추김치, 초콜릿, 유탕면·국수, 특수용도식품, 즉석섭취식품, 순대, 전년도 매출 100억 이상 업소',
+        tip: '💡 음료류 중 "다류 및 커피류는 제외"인 함정 포인트 주의!'
+      },
+      {
+        source: '11장 p.2~7',
+        imp: 'highlight',
+        title: '작업장 구조 및 환경 핵심 수치 기준',
+        body: '• 냉장고 방열기: 벽과 10cm 이상 개방\n• 바닥: 지면에서 20cm 높게, 경사도 1.5~2.0/100, 바닥-벽 접속부는 반경 5cm 이상 곡선\n• 내벽: 바닥에서 1.5m 이상 내수성·내열성·내산성 재질\n• 배수로: U자형, 벽에서 15cm 떨어지고 깊이 15cm / 자동개폐문 틈: 0.6cm 이하\n• 배관 색상: 방화수(적색), 폐수관(흑색), 음용수관(녹색)\n• 채광·조도: 창 면적 바닥의 20~30%, 감시·검사 600lux, 작업지역 500lux (보통 150, 정밀 300, 초정밀 750lux)\n• 공기 흐름: 청정구역 → 일반구역(낮은 구역) / 방충망: 1인치당 30mesh',
+        tip: '💡 배관 색깔 암기: 불(방화수)=적색, 똥물(폐수)=흑색, 먹는물(음용수)=녹색!'
+      },
+      {
+        source: '11장 p.9~10',
+        imp: 'underline',
+        title: '식품 종사자 개인위생 & 건강관리',
+        body: '• 정기 건강진단: 연 2회 / 검변: 월 2회\n• 식품취급 금지 대상: 소화기계 경구감염병·전염성 질환자(의심자), 화농성 상처, 피부질환, 건강보균자\n• 작업장 내 금지: 작업복 차림으로 외출·화장실 출입 금지, 작업장 내 탈의·흡연·악세서리 착용 금지\n• 손 소독: 흐르는 물에 비누 세척 후 역성비누액으로 30초간 문질러 소독',
+        tip: '💡 건강진단 연 2회, 검변 월 2회, 역성비누액 30초 손소독!'
+      }
+    ]
+  }
+];
+
+// ===================== 2. QUESTION BANK (140+ NON-OVERLAPPING QUESTIONS) =====================
+// imp: 'highlight' (형광펜), 'underline' (밑줄), 'normal' (일반글씨)
+// type: 'mc' (4지선다), 'match' (짝 맞추기), 'short' (단답형), 'essay' (서술형)
+const QUESTIONS = [
+  // --- UNIT 1: 자가테스트 1~70번 (교수님 정답 기반) ---
+  { id:'q1', unit:'u1', imp:'highlight', type:'short', source:'자가테스트 p.1 (1번)',
+    q:'감염병이 발생하기 위해 기본적으로 갖추어야 하는 3대 요소(감염병 발생 조건) 세 가지를 쓰시오.',
+    ans:['감염원, 감염경로, 감수성', '감염원 감염경로 감수성'],
+    keywords:['감염원','감염경로','감수성'],
+    exp:'교수님 정답: 감염원(병원체 및 병원소), 감염경로, 감수성(숙주)' },
+  { id:'q2', unit:'u1', imp:'highlight', type:'short', source:'자가테스트 p.1 (2번)',
+    q:'세균·바이러스·기생충 등이 음식이나 물을 통해 입으로 들어가 일으키는 감염병은 무엇인가?',
+    ans:['경구감염병', '소화기계감염병'],
+    keywords:['경구감염병','소화기계감염병'],
+    exp:'교수님 정답: 경구감염병 (소화기계감염병)' },
+  { id:'q3', unit:'u1', imp:'highlight', type:'mc', source:'자가테스트 p.1 (3번)',
+    q:'적은 균량으로도 감염될 수 있고, 사람에서 사람으로 옮는 2차 감염 가능성이 높은 대표적인 경구감염병 묶음으로 옳은 것은?',
+    choices:['장티푸스, 콜레라, 세균성 이질','황색포도상구균, 보툴리눔균, 웰치균','탄저, 야토병, 돈단독증','간흡충, 폐흡충, 고래회충'],
+    correct:0,
+    exp:'교수님 정답: 장티푸스, 콜레라, 세균성 이질은 극소량의 균으로도 감염되며 2차 감염 가능성이 높습니다.' },
+  { id:'q4', unit:'u1', imp:'underline', type:'short', source:'자가테스트 p.1 (4번)',
+    q:'사람과 동물 사이에서 전파될 수 있는 감염병을 무엇이라 하는가?',
+    ans:['인수공통감염병', '인축공통감염병', '인수공통전염병'],
+    keywords:['인수공통감염병','인축공통감염병'],
+    exp:'교수님 정답: 인수공통감염병' },
+  { id:'q5', unit:'u1', imp:'highlight', type:'mc', source:'자가테스트 p.1 (5번)',
+    q:'주로 오염된 물이나 날것·덜 익힌 어패류 섭취로 발생하며, 발열·오한·설사·복통·황달을 일으키는 제2급 법정감염병 바이러스성 질환은?',
+    choices:['A형 간염 바이러스','B형 간염 바이러스','C형 간염 바이러스','D형 간염 바이러스'],
+    correct:0,
+    exp:'교수님 정답: A형 간염 바이러스 (경구감염 간염은 A형과 E형입니다.)' },
+  { id:'q6', unit:'u1', imp:'highlight', type:'short', source:'자가테스트 p.1 (6번)',
+    q:'쌀뜨물 같은 심한 설사와 구토를 일으키며 오염된 물이나 해산물 등으로 전파되는 수인성·경구감염병은?',
+    ans:['콜레라'],
+    keywords:['콜레라'],
+    exp:'교수님 정답: 콜레라 (원인균: Vibrio cholerae)' },
+  { id:'q7', unit:'u1', imp:'highlight', type:'short', source:'자가테스트 p.1 (7번)',
+    q:'소·돼지·닭 등 가축과 사람의 사후 혈액 응고 불량이나 비장 부종 등을 특징으로 하는 대표적인 인수공통전염병은?',
+    ans:['탄저', '탄저병'],
+    keywords:['탄저'],
+    exp:'교수님 정답: 탄저 (원인균: Bacillus anthracis)' },
+  { id:'q8', unit:'u1', imp:'highlight', type:'short', source:'자가테스트 p.1 (8번)',
+    q:'살균하지 않은 우유·유제품 섭취나 감염된 가축 접촉으로 옮으며 파상열(물결열)을 일으킬 수 있는 인수공통전염병은?',
+    ans:['브루셀라증', '브루셀라병', '파상열'],
+    keywords:['브루셀라'],
+    exp:'교수님 정답: 브루셀라증 (브루셀라병)' },
+  { id:'q9', unit:'u1', imp:'highlight', type:'mc', source:'자가테스트 p.1 (9번, 12번)',
+    q:'소의 뇌 조직이 스펀지처럼 구멍이 뚫리는 소해면상뇌증(BSE)과 연관되며, 변형 프리온 단백질이 신경계에 쌓여 사람에게 발생하는 질환은?',
+    choices:['인간광우병 (변형크로이츠펠트-야곱병, vCJD)','렙토스피라증','폴리오 (급성회백수염)','성홍열'],
+    correct:0,
+    exp:'교수님 정답: 인간광우병 (변형크로이츠펠트-야곱병)' },
+  { id:'q10', unit:'u1', imp:'normal', type:'short', source:'자가테스트 p.1 (10번)',
+    q:'국민건강을 해칠 우려가 커서 발생 또는 유행 시 국가가 신고·관리하고 예방·방역 조치를 취하도록 법률로 정한 감염병은?',
+    ans:['법정감염병'],
+    keywords:['법정감염병'],
+    exp:'교수님 정답: 법정감염병' },
+  { id:'q11', unit:'u1', imp:'highlight', type:'short', source:'자가테스트 p.1 (11번)',
+    q:'감염된 소·개·쥐·돼지의 분변·소변으로 오염된 물이나 흙을 통해 감염되며, 고열·근육통·황달·신장 기능 저하 등을 일으키는 인수공통전염병은?',
+    ans:['렙토스피라증'],
+    keywords:['렙토스피라'],
+    exp:'교수님 정답: 렙토스피라증' },
+  { id:'q12', unit:'u1', imp:'underline', type:'short', source:'자가테스트 p.1 (13번)',
+    q:'설치류 동물이나 산토끼 사이에 유행하는 감염병으로 경피감염과 질병을 발현하는 인축공통감염병은?',
+    ans:['야토병'],
+    keywords:['야토병'],
+    exp:'교수님 정답: 야토병 (원인균: Francisella tularensis)' },
+  { id:'q13', unit:'u1', imp:'highlight', type:'mc', source:'자가테스트 p.1 (14번)',
+    q:'소결핵의 감염 여부나 면역 상태를 확인하기 위해 피부에 시약을 주사한 뒤 경결 반응 크기를 판독하는 진단검사는 무엇이며, 그 성격은 어떠한가?',
+    choices:['투베르쿨린 반응검사 - 치료·예방주사가 아닌 예방검사(진단검사)이다','투베르쿨린 반응검사 - 사균 백신 예방접종이다','말레인 반응검사 - 말의 비저 치료제이다','와파린 반응검사 - 쥐의 출혈성 확인 검사이다'],
+    correct:0,
+    exp:'교수님 정답: 투베르쿨린 반응검사 (치료, 예방주사가 아닌 예방검사이다.)' },
+  { id:'q14', unit:'u1', imp:'underline', type:'short', source:'자가테스트 p.1 (15번)',
+    q:'돼지에 주로 발생하며 피부에 붉은빛의 마름모꼴 병변이나 패혈증·관절염 등을 일으키며 사람에게도 전파되는 인축공통전염병은?',
+    ans:['돈단독증', '돈단독'],
+    keywords:['돈단독'],
+    exp:'교수님 정답: 돈단독증' },
+  { id:'q15', unit:'u1', imp:'highlight', type:'match', source:'자가테스트 p.1 (16~19번)',
+    q:'매개 모기와 발육 형태를 알맞게 짝지으세요.',
+    pairs:[
+      ['말라리아 매개 모기', '얼룩날개모기속 (학질모기)'],
+      ['일본뇌염 매개 모기', '작은빨간집모기'],
+      ['말레이사상충 매개 모기', '토고숲모기'],
+      ['알→유충(장구벌레)→번데기→성충', '완전변태']
+    ],
+    exp:'교수님 정답: 말라리아(얼룩날개모기속/학질모기), 일본뇌염(작은빨간집모기), 말레이사상충(토고숲모기), 발육형태(완전변태)' },
+  { id:'q16', unit:'u1', imp:'highlight', type:'match', source:'자가테스트 p.2 (21~27, 35번)',
+    q:'주요 기생충과 감염 원인 식품을 알맞게 연결하세요.',
+    pairs:[
+      ['간흡충 (간디스토마)', '민물고기 생식 (간담도 기생)'],
+      ['폐흡충 (폐디스토마)', '민물게·갯가재 생식 (폐 기생)'],
+      ['고래회충 (아니사키스)', '오징어·고등어·아나고 등 바다생선'],
+      ['무구조충 vs 유구조충', '무구(쇠고기) vs 유구(돼지고기)']
+    ],
+    exp:'간흡충(민물고기), 폐흡충(민물게·가재), 고래회충(바다생선), 무구조충(쇠고기), 유구조충(돼지고기)' },
+  { id:'q17', unit:'u1', imp:'highlight', type:'essay', source:'자가테스트 p.2 (24, 30번)',
+    q:'간흡충, 폐흡충, 광절열두조충의 제1중간숙주와 제2중간숙주를 각각 구분하여 서술하시오.',
+    rubric:['간흡충: 제1 쇠우렁이(왜우렁이), 제2 담수어(참붕어·잉어 등)', '폐흡충: 제1 다슬기, 제2 민물게·가재', '광절열두조충: 제1 물벼룩, 제2 연어·송어·숭어 등 담수어'],
+    model:'• 간흡충: 제1중간숙주 쇠우렁이(왜우렁이) → 제2중간숙주 담수어(참붕어, 잉어 등)\n• 폐흡충: 제1중간숙주 다슬기 → 제2중간숙주 민물게, 가재\n• 광절열두조충: 제1중간숙주 물벼룩 → 제2중간숙주 연어, 숭어, 송어 등 담수어',
+    exp:'교수님 정답: 간흡충(쇠우렁이/담수어), 폐흡충(다슬기/민물게·가재), 광절열두조충(물벼룩/담수어)' },
+  { id:'q18', unit:'u1', imp:'underline', type:'short', source:'자가테스트 p.2 (25~26번)',
+    q:'소장 점막에 붙어 흡혈하며 빈혈을 일으키는 선충류와, 항문 주위에 산란해 가려움을 일으키는 선충류를 순서대로 쓰시오.',
+    ans:['구충, 요충', '십이지장충, 요충', '구충(십이지장충), 요충'],
+    keywords:['구충','십이지장충','요충'],
+    exp:'교수님 정답: 빈혈유발 - 구충(십이지장충) / 가려움 - 요충' },
+  { id:'q19', unit:'u1', imp:'underline', type:'short', source:'자가테스트 p.2 (26번)',
+    q:'은어 등 민물고기 생식 시 감염되는 소형 흡충류와, 어류·양서류·파충류 섭취로 감염되며 머리에 가시가 있는 선충류를 순서대로 쓰시오.',
+    ans:['요코가와흡충, 유극악구충', '요코가와흡충 유극악구충'],
+    keywords:['요코가와흡충','유극악구충'],
+    exp:'교수님 정답: 요코가와흡충 / 유극악구충' },
+  { id:'q20', unit:'u1', imp:'highlight', type:'essay', source:'자가테스트 p.2 (28~29번)',
+    q:'건물·주방 주변에 사는 가주성 쥐 세 가지를 쓰고, 시궁쥐와 지붕쥐의 꼬리 길이·귀 크기·주된 서식 위치 차이를 서술하시오.',
+    rubric:['가주성 쥐 3종: 시궁쥐, 지붕쥐(곰쥐), 생쥐', '시궁쥐: 집 아래(하층부·하수구), 덩치가 크고 꼬리가 몸통보다 짧으며 귀가 작음', '지붕쥐: 천장·지붕(상층부), 날씬하고 꼬리가 몸통보다 길며 귀가 큼'],
+    model:'가주성 쥐 3종은 시궁쥐, 지붕쥐(곰쥐), 생쥐입니다.\n시궁쥐는 집 아래(하수구·하층부)에 살며 덩치가 크고 꼬리가 몸통보다 짧으며 귀가 작습니다. 반면 지붕쥐는 천장·상층부에 살며 날씬하고 꼬리가 몸통보다 길며 귀가 큽니다.',
+    exp:'교수님 정답: 시궁쥐(집 아래, 덩치 큼, 꼬리 짧음, 귀 작음) vs 지붕쥐(천장, 날세고 귀 큼, 꼬리 길다)' },
+  { id:'q21', unit:'u1', imp:'highlight', type:'match', source:'자가테스트 p.2 (31~34번)',
+    q:'위생곤충과 매개 질병 또는 특징을 짝지으세요.',
+    pairs:[
+      ['몸니 (이)', '발진티푸스, 재귀열 매개'],
+      ['쥐벼룩', '페스트(흑사병), 발진열 전파'],
+      ['독나방', '유충의 독침털(독모)로 피부염·가려움 유발'],
+      ['선모충', '멧돼지·돼지·곰 덜 익힌 고기 섭취 (근육통)']
+    ],
+    exp:'몸니(발진티푸스·재귀열), 쥐벼룩(페스트·발진열), 독나방(독침털 피부염), 선모충(야생동물·돼지 육회)' },
+  { id:'q22', unit:'u1', imp:'highlight', type:'match', source:'자가테스트 p.3 (37~43번)',
+    q:'식품첨가물 독성 지표와 주요 첨가물을 연결하세요.',
+    pairs:[
+      ['평생 매일 먹어도 해가 없는 체중 1kg당 하루 섭취량', '1일 섭취허용량 (ADI)'],
+      ['급성독성시험에서 시험동물 50%가 사망하는 양', '반수치사량 (LD50)'],
+      ['빵·양과자 곰팡이·점질물(로프) 억제 보존료', '프로피온산'],
+      ['청량음료·과일음료·잼류 산성 조건 보존료', '안식향산']
+    ],
+    exp:'ADI(1일 섭취허용량), LD50(반수치사량), 프로피온산(빵 보존료), 안식향산(음료·잼 보존료)' },
+  { id:'q23', unit:'u1', imp:'underline', type:'short', source:'자가테스트 p.3 (40~41번)',
+    q:'식물성 기름·곡류·견과류에 들어 있는 대표적 천연 항산화제(비타민 E)와, ADI 설정의 근거가 되는 장기 독성시험명을 순서대로 쓰시오.',
+    ans:['토코페롤, 만성독성시험', '토코페널, 만성독성시험', '토코페롤 만성독성시험'],
+    keywords:['토코페','만성독성'],
+    exp:'정확한 표기: 토코페롤(비타민 E), 만성독성시험 (자가테스트 오타 토코페널 주의)' },
+  { id:'q24', unit:'u1', imp:'highlight', type:'short', source:'자가테스트 p.3 (43번)',
+    q:'소스의 점도를 높이거나 드레싱에서 물과 기름이 분리되지 않게 돕는 첨가물 분류 두 가지와, 햄·소시지 선홍색 유지 및 보툴리눔균 억제에 쓰이는 발색제를 쓰시오.',
+    ans:['증점제, 유화제, 아질산나트륨', '증점제 유화제 아질산나트륨'],
+    keywords:['증점제','유화제','아질산나트륨'],
+    exp:'교수님 정답: 첨가물 분류(증점제, 유화제) / 발색제(아질산나트륨)' },
+  { id:'q25', unit:'u1', imp:'underline', type:'short', source:'자가테스트 p.3 (44~48번)',
+    q:'방사선 조사의 주된 목적 세 가지를 쓰시오.',
+    ans:['보존성 향상, 발아 억제, 살균(살충)', '발아 억제, 살충, 살균'],
+    keywords:['발아','살균','살충','보존'],
+    exp:'교수님 정답: 보존성을 향상시키고, 발아를 억제시키고, 병원균(해충)을 사멸하는 것' },
+  { id:'q26', unit:'u1', imp:'highlight', type:'mc', source:'자가테스트 p.3~4 (49~55번)',
+    q:'자가테스트 51~55번의 [교수님 정답] 기준으로 주방·작업장 시설기준이 올바르게 짝지어진 것은?',
+    choices:['주방 최소 조명 200Lux 이상 / 창 면적 20~30% / 방충망 30mesh','주방 최소 조명 220Lux 이상 / 창 면적 10% / 방충망 10mesh','주방 최소 조명 100Lux 이상 / 창 면적 50% / 방충망 20mesh','주방 최소 조명 500Lux 이상 / 창 면적 5% / 방충망 50mesh'],
+    correct:0,
+    exp:'교수님 정답 기준: 주방 최소 밝기 200Lux 이상, 자연채광 창 면적 20~30%, 방충망 규격 30mesh, 재질은 내수성(불침투성) 재질입니다.' },
+  { id:'q27', unit:'u1', imp:'highlight', type:'mc', source:'자가테스트 p.4 (52번)',
+    q:'자가테스트 52번에서 교수님이 제시한 냉장·냉동설비 온도계 설치 위치 정답은?',
+    choices:['온도확인이 눈높이에서 쉬운 곳 (외부에서 온도확인이 쉬운 곳)','냉기 토출구 바로 앞쪽','냉장고 가장 안쪽 바닥면','증발기 코일 내부'],
+    correct:0,
+    exp:'교수님 정답: 온도확인이 눈높이에서 쉬운 곳 / 외부에서 온도확인이 쉬운 곳에 설치해야 함' },
+  { id:'q28', unit:'u1', imp:'underline', type:'match', source:'자가테스트 p.4 (56~60번)',
+    q:'식품첨가물 용어와 설명을 바르게 짝지으세요.',
+    pairs:[
+      ['거품을 억제하거나 없애는 첨가물', '소포제 (규소수지)'],
+      ['설탕 대체 대표 감미료 3종', '아스파탐, 수크랄로스, 사카린'],
+      ['감귤류·레몬에 풍부한 대표 유기산 산미료', '구연산 (시트르산)'],
+      ['표면에 얇은 피막을 형성해 수분증발·산패 방지', '피막제']
+    ],
+    exp:'소포제(규소수지), 감미료(아스파탐·수크랄로스·사카린), 산미료(구연산), 피막제, 기준서(식품첨가물공전)' },
+  { id:'q29', unit:'u1', imp:'highlight', type:'short', source:'자가테스트 p.4 (61~62번)',
+    q:'빈대 암컷의 복부 체벽에 자리 잡아 정자와 체액 이동에 관여하는 특수 생식기관과, 휴지 시 표면과 45~90° 일직선으로 서는 모기를 순서대로 쓰시오.',
+    ans:['베레제 기관, 얼룩날개모기', '베를레제 기관, 학질모기', '베레제기관, 학질모기'],
+    keywords:['베레제','베를레제','얼룩날개','학질모기'],
+    exp:'교수님 정답: 베레제 기관 / 학질모기(얼룩날개모기, 자가테스트 오타 학제모기 주의)' },
+  { id:'q30', unit:'u1', imp:'highlight', type:'match', source:'자가테스트 p.4~5 (63~70번)',
+    q:'HACCP 핵심 용어(63~70번)를 정의와 짝지으세요.',
+    pairs:[
+      ['공정흐름도가 실제 공정과 일치하는지 확인', '공정흐름도 현장확인 (현장검증)'],
+      ['위해요소를 예방·제거·감소시키는 핵심 단계', '중요관리점 (CCP)'],
+      ['CCP에서 설정하는 최대·최소 정량 기준', '한계기준 (CL)'],
+      ['CL 이탈 시 원인규명·부적합품 처리·정상화', '개선조치']
+    ],
+    exp:'현장확인(현장검증) → CCP(중요관리점) → CL(한계기준) → 모니터링(지속 관찰·측정) → 개선조치(이탈 정상화) → 검증(효과적 작동 정기 평가)' },
+
+  // --- UNIT 2: 6장 식품과 감염병 ---
+  { id:'q31', unit:'u2', imp:'highlight', type:'mc', source:'6장 p.4',
+    q:'감염병 발생 과정 6개 요소의 올바른 순서는?',
+    choices:['병원체 → 병원소 → 병원소로부터 탈출 → 전파 → 새로운 숙주로 침입 → 감수성 숙주의 감염','병원소 → 병원체 → 전파 → 탈출 → 감수성 숙주 → 침입','감수성 숙주 → 병원체 → 전파 → 병원소 → 탈출 → 침입','병원체 → 전파 → 병원소 → 침입 → 탈출 → 감수성 숙주'],
+    correct:0,
+    exp:'감염병 발생 과정 6단계: 병원체 → 병원소(감염원) → 탈출 → 전파 → 새로운 숙주로 침입 → 감수성 숙주의 감염' },
+  { id:'q32', unit:'u2', imp:'underline', type:'match', source:'6장 p.5~6',
+    q:'법정감염병 등급별 신고기한 및 감시체계를 연결하세요.',
+    pairs:[
+      ['제1급 감염병 (탄저, 페스트, 보툴리눔 등)', '즉시 신고 / 전수감시'],
+      ['제2급 감염병 (콜레라, 장티푸스, A형간염 등)', '24시간 이내 신고 / 전수감시'],
+      ['제3급 감염병 (B·C형간염, 브루셀라, 일본뇌염 등)', '24시간 이내 신고 / 전수감시'],
+      ['제4급 감염병 (인플루엔자, 간흡충증, 장관감염증)', '7일 이내 신고 / 표본감시']
+    ],
+    exp:'1급(즉시/전수), 2급(24시간/전수), 3급(24시간/전수), 4급(7일 이내/표본감시)' },
+  { id:'q33', unit:'u2', imp:'highlight', type:'mc', source:'6장 p.8',
+    q:'경구감염병과 세균성 식중독의 비교 설명으로 옳지 않은 것은?',
+    choices:['경구감염병에서 식품은 균의 증식매체로 작용하며 다량의 균(10⁶ 이상)이 필요하다','경구감염병은 2차 감염이 빈번하게 발생한다','경구감염병은 잠복기가 길고 병후 면역성이 있는 경우가 많다','세균성 식중독은 식품위생법의 적용을 받으며 격리가 필요 없다'],
+    correct:0,
+    exp:'식품이 증식매체이고 다량의 균(10⁶ 이상)이 필요한 것은 세균성 식중독입니다. 경구감염병은 식품이 운반매체이며 극소 미량(10³ 이하)으로도 감염됩니다.' },
+  { id:'q34', unit:'u2', imp:'underline', type:'mc', source:'6장 p.12~16',
+    q:'다음 경구감염병 중 원인균(병원체)이 세균이나 바이러스가 아닌 원생동물(원충)인 것은?',
+    choices:['아메바성 이질','세균성 이질','폴리오 (소아마비)','장티푸스'],
+    correct:0,
+    exp:'아메바성 이질은 원생동물인 이질아메바(Entamoeba histolytica)가 원인입니다.' },
+  { id:'q35', unit:'u2', imp:'highlight', type:'mc', source:'6장 p.17~18',
+    q:'바이러스성 간염(A, B, C, D, E형)에 대한 설명으로 옳은 것은?',
+    choices:['A형과 E형은 경구감염으로 전파되며, C형은 만성화율이 높고 예방백신이 없다','B형과 C형은 주로 오염된 물과 어패류 생식으로 경구감염된다','A형 간염은 만성 간경변으로 진행하는 비율이 50% 이상이다','C형 간염은 백신 접종으로 완벽하게 예방할 수 있다'],
+    correct:0,
+    exp:'경구감염 간염은 A·E형, 혈액간염은 B·C·D형이며, C형 간염은 만성화 가능성이 높고 예방백신이 없습니다.' },
+  { id:'q36', unit:'u2', imp:'normal', type:'match', source:'6장 p.19~20',
+    q:'경구감염병과 특징적인 증상·예방법을 짝지으세요.',
+    pairs:[
+      ['폴리오 (급성회백수염)', '사지마비 유발, 생 세이빈(Sabin) 백신 접종'],
+      ['성홍열', '혀가 딸기처럼 부어오름(딸기혀), 전신 붉은 발진'],
+      ['디프테리아', '목젖 점막 흰색 위막 형성, 톡소이드 접종'],
+      ['장티푸스', 'Salmonella typhi, 40℃ 고열·장미진']
+    ],
+    exp:'폴리오(세이빈 백신), 성홍열(딸기혀), 디프테리아(위막·톡소이드), 장티푸스(S. typhi)' },
+  { id:'q37', unit:'u2', imp:'underline', type:'mc', source:'6장 p.23~27',
+    q:'브루셀라증의 병원체와 주 감염동물의 연결이 틀린 것은?',
+    choices:['Brucella melitensis - 말','Brucella abortus - 소','Brucella suis - 돼지','Brucella melitensis - 면양, 산양, 염소'],
+    correct:0,
+    exp:'Brucella melitensis는 산양형균(면양, 산양, 염소), B. abortus는 우형균(소), B. suis는 돈형균(돼지)입니다.' },
+  { id:'q38', unit:'u2', imp:'normal', type:'short', source:'6장 p.29',
+    q:'주로 말의 비강·인후에 고름과 궤양을 일으키며 사람에게도 전염되는 인수공통감염병으로, Mallein skin test로 진단하는 질병은?',
+    ans:['비저'],
+    keywords:['비저'],
+    exp:'비저(Glanders)는 Pseudomonas mallei에 의한 말의 전염병으로 Mallein skin test로 진단합니다.' },
+  { id:'q39', unit:'u2', imp:'underline', type:'mc', source:'6장 p.30',
+    q:'냉장 온도(저온)에서도 증식이 가능하며 비살균 우유·치즈·즉석섭취식품 등을 통해 감염되어 임산부의 유산·태아 사망 및 뇌수막염을 유발하는 인수공통감염병은?',
+    choices:['리스테리아증 (Listeria monocytogenes)','돈단독증 (Erysipelothrix rhusiopathiae)','야토병 (Francisella tularensis)','콜레라 (Vibrio cholerae)'],
+    correct:0,
+    exp:'리스테리아증은 Listeria monocytogenes에 의해 발생하며 임산부와 신생아에게 치명적입니다.' },
+  { id:'q40', unit:'u2', imp:'highlight', type:'essay', source:'6장 p.8',
+    q:'경구감염병과 세균성 식중독의 차이점을 4가지 항목(식품의 역할, 감염균량, 2차 감염, 잠복기 및 면역성)을 중심으로 비교 서술하시오.',
+    rubric:['식품의 역할: 경구감염병은 운반매체, 식중독은 증식매체', '감염균량: 경구감염병은 극소량(10³ 이하), 식중독은 다량(10⁶ 이상)', '2차 감염: 경구감염병은 빈번함, 식중독은 거의 없음', '잠복기·면역성: 경구감염병은 잠복기가 길고 면역성이 있음, 식중독은 잠복기가 짧고 면역성이 없음'],
+    model:'① 식품의 역할: 경구감염병은 운반매체, 세균성 식중독은 증식매체입니다.\n② 감염균량: 경구감염병은 극소 미량(10³ 이하)으로도 감염되나 식중독은 다량의 균(10⁶ 이상)이 필요합니다.\n③ 2차 감염: 경구감염병은 빈번하게 발생하나 식중독은 거의 발생하지 않습니다.\n④ 잠복기·면역성: 경구감염병은 잠복기가 길고 면역성이 생기지만, 식중독은 잠복기가 짧고 면역성이 없습니다.',
+    exp:'6장 표 6-5 경구감염병과 세균성 식중독 비교표는 서술형 출제 1순위입니다.' },
+
+  // --- UNIT 3: 7장 기생충과 위생동물 ---
+  { id:'q41', unit:'u3', imp:'underline', type:'mc', source:'7장 p.5',
+    q:'회충에 대한 설명으로 옳지 않은 것은?',
+    choices:['충란은 열에 매우 강해 100℃에서 30분 이상 끓여야 사멸한다','사람의 장내에 기생하는 선충 중 가장 크다','충란은 건조와 저온에 대한 저항성이 강해 인체 밖에서 약 1년간 감염력을 유지한다','충란은 75℃에서 1초, 65℃에서 10분 이상 가열 시 사멸한다'],
+    correct:0,
+    exp:'회충 충란은 건조·저온에는 강하지만 열에는 약해 75℃ 1초 또는 65℃ 10분 이상 가열로 사멸합니다.' },
+  { id:'q42', unit:'u3', imp:'underline', type:'mc', source:'7장 p.6~8',
+    q:'채소류 매개 기생충 중 선상형 유충 상태로 맨발 등 피부를 뚫고 "경피 침입"하여 감염될 수 있으며 철분 결핍성 빈혈을 일으키는 기생충은?',
+    choices:['십이지장충 (구충)','요충','편충','동양모양선충'],
+    correct:0,
+    exp:'십이지장충(구충)은 경구감염뿐 아니라 오염된 토양을 맨발로 걸을 때 선상형 유충이 경피 침입합니다.' },
+  { id:'q43', unit:'u3', imp:'highlight', type:'mc', source:'7장 p.10~11',
+    q:'무구조충과 유구조충의 비교로 옳은 것은?',
+    choices:['무구조충은 쇠고기로 감염되며 갈고리가 없고, 유구조충은 돼지고기로 감염되며 22~33개의 갈고리가 있다','무구조충은 돼지고기로 감염되고 유구조충은 쇠고기로 감염된다','무구조충과 유구조충 모두 쇠우렁이를 제1중간숙주로 거친다','유구조충은 10~12m로 무구조충보다 길이가 훨씬 길다'],
+    correct:0,
+    exp:'무구조충(민촌충: 쇠고기, 10~12m, 갈고리 없음) vs 유구조충(갈고리촌충: 돼지고기, 2~8m, 갈고리 있음)' },
+  { id:'q44', unit:'u3', imp:'highlight', type:'match', source:'7장 p.20 (표 7-2)',
+    q:'어패류 매개 기생충과 제1중간숙주를 정확히 연결하세요.',
+    pairs:[
+      ['간흡충 (간디스토마)', '왜우렁이 (쇠우렁이)'],
+      ['폐흡충 (폐디스토마)', '다슬기 (→ 민물게·가재)'],
+      ['광절열두조충 · 유극악구충', '물벼룩'],
+      ['고래회충 (아니사키스)', '크릴새우']
+    ],
+    exp:'간흡충(우렁이), 폐흡충·요코가와흡충(다슬기), 광절열두조충·유극악구충(물벼룩), 고래회충(크릴새우)' },
+  { id:'q45', unit:'u3', imp:'highlight', type:'mc', source:'7장 p.25 (표 7-3)',
+    q:'가주성 쥐 3종에 대한 설명으로 옳지 않은 것은?',
+    choices:['시궁쥐는 높은 곳을 잘 오르내리며 천장이나 다락에 보금자리를 만든다','시궁쥐는 집쥐류 중 가장 크며 꼬리가 몸길이보다 짧거나 같다','지붕쥐(곰쥐)는 시궁쥐보다 날씬하고 귀가 크며 꼬리가 몸길이보다 길다','생쥐는 몸무게 약 20g으로 아주 작으며 고층건물 상층까지 분포한다'],
+    correct:0,
+    exp:'높은 곳을 잘 오르내리며 천장·다락에 사는 것은 지붕쥐(곰쥐)입니다. 시궁쥐는 높은 곳을 오르내리지 못하며 마루밑·하수구에 삽니다.' },
+  { id:'q46', unit:'u3', imp:'underline', type:'mc', source:'7장 p.26',
+    q:'번데기 과정을 거치지 않는 "불완전변태(알→유충[약충]→성충)"를 하는 위생곤충으로만 묶인 것은?',
+    choices:['이, 바퀴, 빈대, 진드기','모기, 파리, 벼룩, 나방','모기, 바퀴, 빈대, 파리','이, 벼룩, 나방, 진드기'],
+    correct:0,
+    exp:'불완전변태(4종): 이, 바퀴, 빈대, 진드기 / 완전변태: 모기, 파리, 벼룩, 나방' },
+  { id:'q47', unit:'u3', imp:'highlight', type:'match', source:'7장 p.30~31',
+    q:'가주성 바퀴 4종의 형태적 특징을 연결하세요.',
+    pairs:[
+      ['독일바퀴', '가장 작음(1~1.5cm), 전흉배판에 흑색 2줄 종대'],
+      ['이질바퀴', '가장 큼(3.5~4cm), 남부지방 국한, 광택 적갈색'],
+      ['검정바퀴 (먹바퀴)', '3~4cm 흑갈색, 몸과 날개 모두 강한 광택'],
+      ['일본바퀴 (집바퀴)', '암컷의 날개가 짧아 복부 중앙부까지만 닿음']
+    ],
+    exp:'독일바퀴(최소·2줄 무늬), 이질바퀴(최대·남부), 검정바퀴(강한 광택), 일본바퀴(암컷 짧은 날개)' },
+  { id:'q48', unit:'u3', imp:'underline', type:'mc', source:'7장 p.34~35',
+    q:'식품에 발생하는 진드기의 번식 3대 요소와 구제 조건으로 옳은 것은?',
+    choices:['온도·수분·영양 / 수분 10% 이하·습도 60% 이하 보관, 60℃ 5분 열처리 사멸','빛·산소·염분 / 수분 30% 유지, 30℃ 보관','온도·pH·압력 / 습도 85% 유지, 40℃ 1분 열처리','수분·광선·질소 / 냉장 15℃ 보관'],
+    correct:0,
+    exp:'진드기 번식 3대 요소는 온도(20℃ 이상), 수분(상대습도 75~85%, 먹이수분 15~20%), 영양이며, 60℃에서 5분 열처리 시 사멸합니다.' },
+  { id:'q49', unit:'u3', imp:'underline', type:'short', source:'7장 p.40',
+    q:'암모기가 흡혈할 때 숙주를 찾는 가장 중요한 1차 유인 요인(기체)은 무엇인가?',
+    ans:['탄산가스', '이산화탄소', 'CO2'],
+    keywords:['탄산가스','이산화탄소','CO2'],
+    exp:'모기가 숙주를 찾는 1차 요인은 탄산가스(CO₂)이며, 2차 요인은 시각·체온·습기입니다.' },
+  { id:'q50', unit:'u3', imp:'normal', type:'short', source:'7장 p.42',
+    q:'질병을 매개하지는 않으나 떼로 날아다녀 불쾌감을 주고 알레르기 질환의 원인이 되는 불쾌곤충(Nuisance)의 대표 해충(모기붙이)은?',
+    ans:['깔따구', '깔다구'],
+    keywords:['깔따구','깔다구'],
+    exp:'깔따구(모기붙이)는 질병을 매개하지 않는 대표적 불쾌곤충(Nuisance)입니다.' },
+
+  // --- UNIT 4: 8장 식품첨가물 ---
+  { id:'q51', unit:'u4', imp:'highlight', type:'mc', source:'8장 p.4~5',
+    q:'식품첨가물의 안전성 평가 및 독성시험에 대한 설명으로 옳지 않은 것은?',
+    choices:['급성독성시험에서 산출되는 LD50 수치가 높을수록 독성이 강하다','급성독성시험은 실험물질을 1회만 투여하여 단기간 영향을 관찰한다','아만성독성시험은 보통 90일간 투여하며 치사가 아닌 표적장기·축적성 등을 파악한다','만성독성시험은 최대무작용량(NOEL)을 구하여 ADI 설정의 근거가 된다'],
+    correct:0,
+    exp:'반수치사량(LD50)은 시험동물의 50%가 사망하는 투여량이므로 수치가 낮을수록(적은 양으로도 사망하므로) 독성이 강합니다.' },
+  { id:'q52', unit:'u4', imp:'highlight', type:'essay', source:'8장 p.9~10',
+    q:'1일 섭취허용량(ADI)의 정의와 산출 방법(최대무작용량과 안전계수 100의 의미 포함)을 서술하시오.',
+    rubric:['정의: 사람이 평생 매일 섭취해도 유해한 작용이 나타나지 않는 체중 1kg당 1일 섭취량', '산출: 최대무작용량(NOEL)을 안전계수 100으로 나누어(1/100 수준) 결정', '안전계수 100의 의미: 종간 차이(동물과 사람 10배) × 인간 내 개인차(사람과 사람 10배)'],
+    model:'1일 섭취허용량(ADI)은 사람이 어떤 물질을 평생 매일 먹어도 건강에 유해한 작용을 일으키지 않는 체중 1kg당 하루 섭취허용량입니다.\n만성독성시험으로 구한 최대무작용량(NOEL)을 안전계수 100(종간 차이 10배 × 인간 내 개인차 10배)으로 나누어 1/100 수준으로 결정합니다.',
+    exp:'8장 핵심 공식: ADI = 최대무작용량(NOEL) ÷ 안전계수 100' },
+  { id:'q53', unit:'u4', imp:'underline', type:'mc', source:'8장 p.14~16',
+    q:'식품첨가물 보존료에 대한 설명으로 옳은 것은?',
+    choices:['대부분 산형보존료이므로 식품의 pH가 낮을수록(산성일수록) 보존 효과가 커진다','보존료는 부패미생물을 완전히 멸균하는 살균작용이 주된 목적이다','식품의 pH가 높을수록(알칼리성일수록) 항균력이 강해진다','데히드로초산, 소르빈산, 안식향산, 프로피온산은 모두 살균제에 속한다'],
+    correct:0,
+    exp:'보존료는 살균보다 정균작용을 하며, 파라옥시안식향산 에스테르류를 제외하면 모두 산형보존료라 pH가 낮을수록 효과가 큽니다.' },
+  { id:'q54', unit:'u4', imp:'underline', type:'mc', source:'8장 p.18',
+    q:'자신은 항산화 효과가 없으나 산화방지제와 함께 사용하면 산화방지제의 효과를 증대시키는 물질(상승제, Synergist)에 해당하는 것은?',
+    choices:['구연산, 말레인산, 폴리인산염','차아염소산나트륨, 고도표백분','아스파탐, 사카린나트륨','식용색소 적색 제2호, 카르민'],
+    correct:0,
+    exp:'상승제(효력증강제)에는 구연산·말레인산 등 유기산류와 폴리인산염·메타인산염 등 인산염류가 속합니다.' },
+  { id:'q55', unit:'u4', imp:'normal', type:'match', source:'8장 p.20~21 (표 8-4)',
+    q:'허용 조미료와 자연 식품의 정미성분(감칠맛)을 연결하세요.',
+    pairs:[
+      ['5\'-이노신산2나트륨', '가쓰오부시(가다랑어포)의 감칠맛 성분'],
+      ['5\'-구아닐산2나트륨', '표고버섯의 감칠맛 성분'],
+      ['L-글루타민산나트륨 (MSG)', '다시마의 감칠맛 성분'],
+      ['호박산 (Succinic acid)', '조개류의 정미성분']
+    ],
+    exp:'가쓰오부시(이노신산), 표고버섯(구아닐산), 다시마(글루타민산), 조개류(호박산)' },
+  { id:'q56', unit:'u4', imp:'normal', type:'mc', source:'8장 p.23',
+    q:'인공감미료 중 설탕 감미도의 약 500배에 달하며 가장 널리 이용되어 온 감미료는?',
+    choices:['사카린나트륨','아스파탐 (180~200배)','글리실리진산2나트륨 (200배)','솔비톨'],
+    correct:0,
+    exp:'사카린나트륨은 설탕 감미도의 약 500배, 아스파탐은 180~200배입니다.' },
+  { id:'q57', unit:'u4', imp:'highlight', type:'mc', source:'8장 p.28',
+    q:'육가공품(햄·소시지) 발색제인 아질산나트륨에 대한 설명으로 옳지 않은 것은?',
+    choices:['아질산나트륨 자체에 붉은 색소가 들어 있어 고기를 직접 염색한다','육색소인 미오글로빈과 결합해 니트로소미오글로빈을 생성하여 선홍색을 유지한다','보툴리누스균 억제 작용이 있어 식중독 방지제 역할도 한다','식품 중의 2급 아민과 반응하여 발암물질인 N-nitrosamine을 생성할 수 있다'],
+    correct:0,
+    exp:'발색제는 그 자체에는 색이 없으며, 식품 중 색소 단백질(미오글로빈·헤모글로빈)과 반응하여 색을 고정시킵니다.' },
+  { id:'q58', unit:'u4', imp:'underline', type:'match', source:'8장 p.29~33',
+    q:'기타 식품첨가물의 용도와 대표 품목을 연결하세요.',
+    pairs:[
+      ['추출제 (식용유지 추출용, 유일 허용)', '헥산 (Hexane)'],
+      ['이형제 (빵틀에서 빵 분리용)', '유동파라핀'],
+      ['소포제 (식품 1kg당 0.05g 이하)', '규소수지'],
+      ['피막제 (과실·채소 호흡억제·수분증발 방지)', '몰포린지방산염, 초산비닐수지']
+    ],
+    exp:'추출제(헥산만 허용), 이형제(유동파라핀), 소포제(규소수지), 피막제(몰포린지방산염·초산비닐수지)' },
+
+  // --- UNIT 5: 9장 방사선 조사와 GMO ---
+  { id:'q59', unit:'u5', imp:'highlight', type:'mc', source:'9장 p.2~3 (표 9-1)',
+    q:'방사선 조사에서 감자·양파·마늘·고구마 등의 발아(맹아) 억제를 위해 사용하는 적정 선량 범위는?',
+    choices:['0.05 ~ 0.15 kGy (저선량 조사)','2.0 ~ 7.0 kGy (중선량 조사)','10 ~ 30 kGy (고선량 조사)','30 ~ 50 kGy (멸균 선량)'],
+    correct:0,
+    exp:'발아억제는 0.05~0.15 kGy의 저선량으로 충분하며, 국내 허가선량은 감자·양파·마늘 0.15 kGy, 밤 0.25 kGy입니다.' },
+  { id:'q60', unit:'u5', imp:'underline', type:'mc', source:'9장 p.5',
+    q:'우리나라 방사선 조사 식품의 법적 규제 내용으로 옳지 않은 것은?',
+    choices:['조사식품을 원료로 제조·가공한 식품은 보존성을 위해 1회 더 재조사할 수 있다','사용 방사선의 선원 및 선종은 ⁶⁰Co(코발트-60)의 감마선으로 한다','방사선 조사 식품 마크를 용기에 5cm 이상 크기로 표시해야 한다','발아억제, 살충·살균 및 숙도 조절의 목적에 한하여 사용한다'],
+    correct:0,
+    exp:'조사식품을 원료로 사용하여 제조·가공한 식품은 절대 다시 조사(재조사)해서는 안 됩니다!' },
+  { id:'q61', unit:'u5', imp:'underline', type:'short', source:'9장 p.10',
+    q:'유전자변형식품(GMO)의 안전성 평가 시 일반 육종 식품과 영양소·독소·영양억제인자 등 구성성분을 비교하여 차이가 없으면 안전하다고 판단하는 원칙은?',
+    ans:['실질적 동등성 평가법', '실질적 동등성', '실질적동등성'],
+    keywords:['실질적 동등성','실질적동등성'],
+    exp:'실질적 동등성 평가법: 기존 식품과 구성성분에 큰 차이가 없으면 위해성이 없는 것으로 판단하는 국제 안전성 평가 원칙' },
+  { id:'q62', unit:'u5', imp:'highlight', type:'mc', source:'9장 p.11, 14 (표 9-6)',
+    q:'우리나라 식약처가 식용으로 승인한 GMO 표시대상 농산물 6종에 해당하지 않는 것은?',
+    choices:['감자','대두 (콩)','알팔파','카놀라'],
+    correct:0,
+    exp:'한국 식용 승인 GMO 6종: 대두, 옥수수, 면화, 사탕무, 카놀라, 알팔파 (감자는 한국 승인 6종에 포함되지 않습니다).' },
+  { id:'q63', unit:'u5', imp:'highlight', type:'mc', source:'9장 p.14 (표 9-6)',
+    q:'우리나라 유전자변형식품(GMO) 및 Non-GMO 표시기준에 대한 설명으로 옳은 것은?',
+    choices:['GMO 비의도적 혼입치 허용 한도는 3%이며, Non-GMO 표시는 비의도적 혼입치를 불인정한다','유지류·당류 등 고도로 정제되어 DNA나 단백질이 남지 않은 제품도 반드시 GMO 표시를 한다','Non-GMO 표시는 표시대상 원재료 함량이 10% 이상이면 표시할 수 있다','우리나라의 GMO 비의도적 혼입치 기준은 EU와 동일한 0.9%이다'],
+    correct:0,
+    exp:'한국 기준: GMO 비의도적 혼입치 3% (구분유통증명서 구비 시), 고도정제 유지류·당류 표시 제외, Non-GMO는 원재료 50% 이상 또는 1순위 + 비의도적 혼입 불인정!' },
+  { id:'q64', unit:'u5', imp:'normal', type:'match', source:'9장 p.12, 14',
+    q:'국가별 GMO 비의도적 혼입치 기준을 바르게 연결하세요.',
+    pairs:[
+      ['한국', '3%'],
+      ['일본 · 미국', '5%'],
+      ['호주', '1%'],
+      ['EU (유럽연합)', '0.9%']
+    ],
+    exp:'비의도적 혼입치: 한국 3%, 일본 5%, 미국 5%, 호주 1%, EU 0.9%' },
+
+  // --- UNIT 6: 10장 HACCP & 11장 제조·가공시설 위생 ---
+  { id:'q65', unit:'u6', imp:'highlight', type:'mc', source:'10장 p.4 (표 10-1)',
+    q:'종전의 위생관리와 비교한 HACCP 제도의 특징으로 옳지 않은 것은?',
+    choices:['최종제품 위주의 사후 반작용적 관리 체계이다','모든 공정단계별로 문제 발생 전 교정작업이 이루어지는 선조치 관리이다','모니터링하기 쉬운 측정치(온도·시간 등)를 활용하여 즉각적인 교정조치가 가능하다','비숙련인을 포함한 전 부서 전 직원이 안전성 책임에 관여한다'],
+    correct:0,
+    exp:'최종제품 위주·문제 발생 후 교정작업이 이루어지는 반작용적 관리는 "종전의 위생관리"의 특징입니다.' },
+  { id:'q66', unit:'u6', imp:'highlight', type:'mc', source:'10장 p.6 (그림 10-3)',
+    q:'HACCP 7원칙 12절차 중 준비단계(1~5절차)의 마지막 단계로, 원칙 1(위해요소분석) 바로 직전에 수행하는 절차는?',
+    choices:['공정흐름도의 현장 확인','제품설명서 작성','중요관리점(CCP)의 결정','검증절차의 설정'],
+    correct:0,
+    exp:'준비단계 5절차: ① HACCP 팀 구성 → ② 제품설명서 작성 → ③ 사용목적 확인 → ④ 공정흐름도 작성 → ⑤ 공정흐름도의 현장 확인' },
+  { id:'q67', unit:'u6', imp:'underline', type:'match', source:'10장 p.12~13 (표 10-2)',
+    q:'HACCP 위해요소 분류(B/C/P)와 심각성 평가(FAO 기준)를 짝지으세요.',
+    pairs:[
+      ['B (생물학적 위해요소)', '보툴리눔균, 리스테리아, O157:H7, 살모넬라'],
+      ['C (화학적 위해요소)', '중금속, 잔류농약, 항생물질, 마비성 패독'],
+      ['P (물리적) - 심각성 높음', '유리조각, 금속성 이물'],
+      ['P (물리적) - 심각성 낮음', '연질이물 (머리카락, 먼지, 비닐)']
+    ],
+    exp:'생물학적(B), 화학적(C), 물리적(P: 유리·금속=높음, 돌·모래=보통, 머리카락·비닐=낮음)' },
+  { id:'q68', unit:'u6', imp:'underline', type:'mc', source:'10장 p.15~16 (표 10-3)',
+    q:'학교급식 HACCP 계획에서 제시된 한계기준(CL)으로 옳지 않은 것은?',
+    choices:['가열 조리 식품 중심온도 60℃(패류 70℃) 1분 이상','생으로 제공하는 채소·과일 소독: 유효염소농도 100~130ppm 5분 침지','조리완료 후 배식: 열장 음식 57℃ 이상 유지 혹은 2시간 이내 배식','냉장고(실) 5℃ 이하, 냉동고(실) -18℃ 이하 유지'],
+    correct:0,
+    exp:'가열 조리 식품의 중심온도 한계기준은 75℃(패류는 85℃) 1분 이상입니다.' },
+  { id:'q69', unit:'u6', imp:'underline', type:'match', source:'10장 p.21',
+    q:'HACCP 검증(Verification) 주기에 따른 분류 4가지를 연결하세요.',
+    pairs:[
+      ['최초검증', 'HACCP 계획 수립 후 최초 현장 적용 시 유효성 평가(Validation)'],
+      ['일상검증', '일상적으로 발생되는 기록문서 등 검토 확인'],
+      ['특별검증', '새로운 위해정보·식품특성·공정 변동·문제점 발생 시'],
+      ['정기검증', '정기적으로 HACCP 시스템의 적절성 재평가']
+    ],
+    exp:'검증 주기별 4분류: 최초검증(유효성 평가), 일상검증, 특별검증, 정기검증' },
+  { id:'q70', unit:'u6', imp:'normal', type:'mc', source:'10장 p.23',
+    q:'우리나라 식품안전관리인증기준(HACCP) 의무적용 대상 식품이 아닌 것은?',
+    choices:['음료류 중 다류(茶類) 및 커피류','어육가공품류 중 어묵·어육소시지','절임류 중 배추김치','즉석조리식품 중 순대'],
+    correct:0,
+    exp:'10장 p.23 명시: 음료류 중 [다류(茶類) 및 커피류는 제외]입니다.' },
+  { id:'q71', unit:'u6', imp:'highlight', type:'match', source:'11장 p.2~4',
+    q:'식품제조·가공시설 작업장의 수치 기준을 알맞게 짝지으세요.',
+    pairs:[
+      ['냉장고 뒷면 방열기와 벽 사이 간격', '10cm 이상 개방'],
+      ['바닥과 벽면이 이어지는 곡선 반경', '5cm 이상의 반경'],
+      ['내벽의 내수성·내열성·내산성 높이', '바닥면에서 1.5m 이상'],
+      ['배수로 깊이 및 벽과의 이격 거리', '벽에서 15cm 떨어지고 깊이 15cm (U자형)']
+    ],
+    exp:'방열기 벽 간격 10cm, 바닥 지면 높이 20cm, 바닥-벽 곡선 5cm, 내벽 방수 1.5m, 배수로 15cm, 자동문 간격 0.6cm 이하' },
+  { id:'q72', unit:'u6', imp:'highlight', type:'mc', source:'11장 p.4~6',
+    q:'작업장의 배관 색상 구분 및 환경 기준으로 옳은 것은?',
+    choices:['방화수관=적색, 폐수관=흑색, 음용수관=녹색 / 공기 흐름은 청정구역 → 일반구역','방화수관=녹색, 폐수관=적색, 음용수관=흑색 / 공기 흐름은 일반구역 → 청정구역','방충망 규격은 1인치당 10mesh / 감시·검사지역 조도 150lux','창문 경사는 60° 이상 / 작업지역 조도 100lux'],
+    correct:0,
+    exp:'배관 색깔: 방화수(적색), 폐수관(흑색), 음용수관(녹색). 공기 흐름은 청정도가 높은 곳에서 낮은 구역으로 흐르도록 합니다.' },
+  { id:'q73', unit:'u6', imp:'underline', type:'short', source:'11장 p.9',
+    q:'식품 종사자의 정기 건강진단 주기와 검변 주기를 순서대로 쓰시오. (예: 연 O회, 월 O회)',
+    ans:['연 2회, 월 2회', '연2회, 월2회', '연 2회 월 2회'],
+    keywords:['연 2회','연2회','월 2회','월2회'],
+    exp:'식품 종사자는 정기적으로 연 2회 건강진단, 월 2회 검변을 실시해야 합니다.' },
+  { id:'q74', unit:'u6', imp:'essay', source:'10장 p.3~6 & 11장 p.9',
+    q:'HACCP 7원칙(12절차 중 6~12절차)의 일곱 가지 원칙을 순서대로 나열하고, 각 원칙의 핵심 역할을 간단히 서술하시오.',
+    rubric:['원칙1: 위해요소분석(HA)', '원칙2: 중요관리점(CCP) 결정', '원칙3: 한계기준(CL) 설정', '원칙4: 모니터링 체계 확립', '원칙5: 개선조치 방법 설정', '원칙6: 검증절차 설정', '원칙7: 문서화 및 기록유지'],
+    model:'① 위해요소분석(HA): 잠재적 위해요소 도출 및 평가\n② 중요관리점(CCP) 결정: 위해를 예방·제거·감소시킬 핵심 공정 결정\n③ 한계기준(CL) 설정: CCP별 허용 한계치 설정\n④ 모니터링 체계 확립: CL 준수 여부 지속 관찰·측정\n⑤ 개선조치 방법 설정: CL 이탈 시 정상화 및 부적합품 처리\n⑥ 검증절차 설정: HACCP 계획 유효성·실행성 정기 평가\n⑦ 문서화 및 기록유지: 모든 관리·이탈·검증 기록 보관',
+    exp:'HACCP 7원칙은 암기 필수 핵심입니다: 위-중-한-모-개-검-문!' }
+];
+
+// ===================== 3. STATE & STORAGE =====================
+const STORAGE_KEY = 'food_hygiene_duolingo_v1';
+let state = {
+  xp: 0,
+  hearts: 5,
+  completedUnits: {}, // { u1: 100 }
+  wrongIds: [],       // ['q3', ...]
+  memos: {},          // { q1: '메모내용' }
+  impFilter: 'all',   // 'all' | 'hu' | 'h'
+  mockCount: 20
+};
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved) state = { ...state, ...saved };
+  } catch (e) {}
+  updateHeaderUI();
+}
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  updateHeaderUI();
+}
+function updateHeaderUI() {
+  const lv = Math.floor(state.xp / 100) + 1;
+  document.getElementById('ui-lv').textContent = lv;
+  document.getElementById('ui-xp').textContent = state.xp;
+  document.getElementById('ui-hearts').textContent = state.hearts;
+  document.getElementById('ui-wrong-count').textContent = state.wrongIds.length;
+  document.getElementById('ui-memo-count').textContent = Object.values(state.memos).filter(v => v.trim()).length;
+}
+
+// ===================== 4. NAVIGATION & VIEWS =====================
+let currentTab = 'dungeons';
+let activeSession = null;
+
+function switchTab(tab) {
+  currentTab = tab;
+  activeSession = null;
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  render();
+}
+
+function setImpFilter(val) {
+  state.impFilter = val;
+  saveState();
+  render();
+}
+
+function getFilteredQuestions(unitId = null) {
+  return QUESTIONS.filter(q => {
+    if (unitId && q.unit !== unitId) return false;
+    if (state.impFilter === 'h') return q.imp === 'highlight';
+    if (state.impFilter === 'hu') return q.imp === 'highlight' || q.imp === 'underline';
+    return true;
+  });
+}
+
+function render() {
+  const main = document.getElementById('app-main');
+  if (activeSession) {
+    renderSession(main);
+    return;
+  }
+  if (currentTab === 'dungeons') renderDungeons(main);
+  else if (currentTab === 'mock') renderMockSetup(main);
+  else if (currentTab === 'wrong') renderWrongNotes(main);
+  else if (currentTab === 'memos') renderMemos(main);
+}
+
+function renderFilterBar() {
+  return `
+    <div class="filter-box">
+      <div class="filter-title">🎯 중요도 출제 범위 선택</div>
+      <div class="filter-pills">
+        <button class="filter-pill ${state.impFilter==='all'?'active':''}" onclick="setImpFilter('all')">전체 범위 (${QUESTIONS.length}문항)</button>
+        <button class="filter-pill ${state.impFilter==='hu'?'active':''}" onclick="setImpFilter('hu')">🖍️ 형광펜 + 밑줄 핵심</button>
+        <button class="filter-pill ${state.impFilter==='h'?'active':''}" onclick="setImpFilter('h')">⭐ 형광펜 최우선만</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderDungeons(container) {
+  let html = renderFilterBar() + `<div class="dungeon-grid">`;
+  UNITS.forEach(u => {
+    const qs = getFilteredQuestions(u.id);
+    const prog = state.completedUnits[u.id] || 0;
+    html += `
+      <div class="dungeon-card">
+        <div>
+          <span class="dungeon-badge">${u.badge}</span>
+          <div class="dungeon-title">${u.title}</div>
+          <div class="dungeon-desc">${u.desc}</div>
+        </div>
+        <div>
+          <div class="dungeon-meta">
+            <span>출제 가능 문항: ${qs.length}개</span>
+            <span>달성도 ${prog}%</span>
+          </div>
+          <div class="progress-wrap"><div class="progress-fill" style="width:${prog}%"></div></div>
+          <button class="btn-primary" onclick="startUnitSession('${u.id}')">던전 입장하기 (개념카드 5장 + 문제)</button>
+        </div>
+      </div>
+    `;
+  });
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+function renderMockSetup(container) {
+  const pool = getFilteredQuestions();
+  const counts = [10, 20, 30, 50, pool.length];
+  container.innerHTML = renderFilterBar() + `
+    <div class="mock-box">
+      <h2 style="font-size:1.3rem; font-weight:900; margin-bottom:8px;">🎲 전 범위 랜덤 모의고사</h2>
+      <p style="color:var(--muted); font-size:0.95rem; line-height:1.5;">
+        현재 선택한 중요도 기준 <strong>총 ${pool.length}개 문항 풀</strong>에서 무작위로 섞어 출제합니다.<br>
+        틀린 문제는 세션 후반부에 자동으로 다시 출제되며, 모든 문제 하단에서 학습 메모를 바로 열 수 있습니다.
+      </p>
+      <div class="mock-options">
+        ${counts.map(c => `
+          <button class="count-btn ${state.mockCount===c?'active':''}" onclick="state.mockCount=${c};saveState();render();">
+            ${c === pool.length ? `전체 랜덤 (${c}문항)` : `${c}문항 모의고사`}
+          </button>
+        `).join('')}
+      </div>
+      <button class="btn-primary btn-purple" onclick="startMockSession()">🚀 랜덤 모의고사 시작하기</button>
+    </div>
+  `;
+}
+
+function renderWrongNotes(container) {
+  const wrongQs = QUESTIONS.filter(q => state.wrongIds.includes(q.id));
+  if (!wrongQs.length) {
+    container.innerHTML = `
+      <div class="mock-box" style="text-align:center; padding:40px 20px;">
+        <div style="font-size:2.5rem; margin-bottom:10px;">🎉</div>
+        <h3 style="font-weight:900; margin-bottom:6px;">오답노트가 깨끗합니다!</h3>
+        <p style="color:var(--muted);">던전이나 모의고사에서 틀린 문제가 생기면 이곳에 자동 기록됩니다.</p>
+      </div>
+    `;
+    return;
+  }
+  let html = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+      <h2 style="font-size:1.2rem; font-weight:900;">📕 오답노트 (${wrongQs.length}문제)</h2>
+      <button class="btn-primary btn-blue" style="width:auto; padding:10px 18px;" onclick="startWrongRetrySession()">🔥 오답만 모아서 재도전하기</button>
+    </div>
+  `;
+  wrongQs.forEach(q => {
+    const ansText = q.type === 'mc' ? q.choices[q.correct]
+                  : q.type === 'match' ? q.pairs.map(p => `${p[0]} ↔ ${p[1]}`).join(' / ')
+                  : q.type === 'short' ? q.ans[0]
+                  : q.model;
+    html += `
+      <div class="note-card">
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <span class="source-tag">${q.source}</span>
+          <button class="memo-toggle" onclick="removeWrong('${q.id}')">✓ 복습 완료(삭제)</button>
+        </div>
+        <div class="note-q">${q.q}</div>
+        <div class="note-a">정답: ${ansText}</div>
+        <div class="note-exp">${q.exp}</div>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+function removeWrong(id) {
+  state.wrongIds = state.wrongIds.filter(x => x !== id);
+  saveState();
+  render();
+}
+
+function renderMemos(container) {
+  const entries = Object.entries(state.memos).filter(([_, v]) => v && v.trim());
+  if (!entries.length) {
+    container.innerHTML = `
+      <div class="mock-box" style="text-align:center; padding:40px 20px;">
+        <div style="font-size:2.5rem; margin-bottom:10px;">📝</div>
+        <h3 style="font-weight:900; margin-bottom:6px;">저장된 학습 메모가 없습니다</h3>
+        <p style="color:var(--muted);">문제를 풀거나 해설을 볼 때 하단의 [학습 메모 열기/닫기] 버튼을 눌러 나만의 암기 팁을 적어보세요!</p>
+      </div>
+    `;
+    return;
+  }
+  let html = `<h2 style="font-size:1.2rem; font-weight:900; margin-bottom:14px;">📝 내 학습 메모장 (${entries.length}개)</h2>`;
+  entries.forEach(([qid, text]) => {
+    const q = QUESTIONS.find(x => x.id === qid);
+    html += `
+      <div class="note-card">
+        <span class="source-tag">${q ? q.source : qid}</span>
+        <div class="note-q" style="margin-top:8px;">${q ? q.q : ''}</div>
+        <div style="background:#fffdf5; border:1px solid #ffe082; padding:12px; border-radius:10px; margin-top:8px; white-space:pre-line; font-weight:600;">${text}</div>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+// ===================== 5. SESSION ENGINE (CONCEPT CARDS + QUIZ) =====================
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startUnitSession(unitId) {
+  if (state.hearts <= 0) { openHeartModal(); return; }
+  const unit = UNITS.find(u => u.id === unitId);
+  let qs = getFilteredQuestions(unitId);
+  if (!qs.length) qs = QUESTIONS.filter(q => q.unit === unitId);
+  activeSession = {
+    mode: 'unit',
+    unitId,
+    title: unit.title,
+    cards: unit.cards,
+    cardIdx: 0,
+    phase: 'cards', // 'cards' | 'quiz' | 'done'
+    queue: shuffle(qs),
+    qIdx: 0,
+    totalInitial: qs.length,
+    correctCount: 0,
+    answered: false,
+    selectedChoice: null,
+    matchState: null
+  };
+  render();
+}
+
+function startMockSession() {
+  if (state.hearts <= 0) { openHeartModal(); return; }
+  let pool = getFilteredQuestions();
+  if (!pool.length) pool = [...QUESTIONS];
+  const picked = shuffle(pool).slice(0, Math.min(state.mockCount, pool.length));
+  activeSession = {
+    mode: 'mock',
+    title: '랜덤 모의고사',
+    cards: [],
+    phase: 'quiz',
+    queue: picked,
+    qIdx: 0,
+    totalInitial: picked.length,
+    correctCount: 0,
+    answered: false,
+    selectedChoice: null,
+    matchState: null
+  };
+  render();
+}
+
+function startWrongRetrySession() {
+  if (state.hearts <= 0) { openHeartModal(); return; }
+  const wrongQs = QUESTIONS.filter(q => state.wrongIds.includes(q.id));
+  if (!wrongQs.length) return;
+  activeSession = {
+    mode: 'wrong',
+    title: '오답 집중 복습',
+    cards: [],
+    phase: 'quiz',
+    queue: shuffle(wrongQs),
+    qIdx: 0,
+    totalInitial: wrongQs.length,
+    correctCount: 0,
+    answered: false,
+    selectedChoice: null,
+    matchState: null
+  };
+  render();
+}
+
+function renderSession(container) {
+  const s = activeSession;
+  if (s.phase === 'cards') {
+    const c = s.cards[s.cardIdx];
+    const isFirst = s.cardIdx === 0;
+    const isLast = s.cardIdx === s.cards.length - 1;
+    const impLabel = c.imp === 'highlight' ? '⭐ 형광펜 핵심' : c.imp === 'underline' ? '🖍️ 밑줄 중요' : '📖 기본 개념';
+    const impClass = c.imp === 'highlight' ? 'imp-highlight' : c.imp === 'underline' ? 'imp-underline' : 'imp-normal';
+
+    container.innerHTML = `
+      <div class="session-box">
+        <div class="session-top">
+          <button class="btn-close" onclick="activeSession=null;render();">✕</button>
+          <div style="font-weight:900; font-size:0.95rem;">📚 핵심 개념 카드 (${s.cardIdx + 1} / ${s.cards.length})</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-header">
+            <span class="source-tag">출처: ${c.source}</span>
+            <span class="imp-tag ${impClass}">${impLabel}</span>
+          </div>
+          <div class="concept-title">${c.title}</div>
+          <div class="concept-body">${c.body}</div>
+          <div class="concept-tip">${c.tip}</div>
+        </div>
+        <div class="concept-footer">
+          ${isFirst
+            ? `<button class="btn-sec" onclick="sSkipCards()">건너뛰기 ⏭️</button>`
+            : `<button class="btn-sec" onclick="activeSession.cardIdx--;render();">◀ 이전 카드</button>`
+          }
+          ${isLast
+            ? `<button class="btn-primary" style="width:auto; padding:12px 24px;" onclick="sStartQuiz()">문제 풀기 🚀</button>`
+            : `<button class="btn-primary btn-blue" style="width:auto; padding:12px 24px;" onclick="activeSession.cardIdx++;render();">다음 카드 ▶</button>`
+          }
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (s.phase === 'done') {
+    const pct = Math.round((s.correctCount / s.totalInitial) * 100);
+    if (s.mode === 'unit') {
+      state.completedUnits[s.unitId] = Math.max(state.completedUnits[s.unitId] || 0, pct);
+      saveState();
+    }
+    container.innerHTML = `
+      <div class="session-box" style="text-align:center; padding:36px 24px;">
+        <div style="font-size:3.2rem; margin-bottom:10px;">🏆</div>
+        <h2 style="font-size:1.5rem; font-weight:900; margin-bottom:8px;">학습 완료! 수고하셨습니다!</h2>
+        <p style="color:var(--muted); margin-bottom:20px;">총 ${s.totalInitial}문제 중 ${s.correctCount}문제 첫 시도 정답 (정답률 ${pct}%)</p>
+        <button class="btn-primary" onclick="activeSession=null;render();">홈으로 돌아가기</button>
+      </div>
+    `;
+    return;
+  }
+
+  // QUIZ PHASE
+  const q = s.queue[s.qIdx];
+  const progress = Math.round((s.qIdx / s.queue.length) * 100);
+  const typeLabel = q.type === 'mc' ? '1. 4지선다형'
+                  : q.type === 'match' ? '2. 짝 맞추기'
+                  : q.type === 'essay' ? '3. 서술형 (AI·핵심기준 채점)'
+                  : '4. 단답형';
+
+  let bodyHtml = '';
+  if (q.type === 'mc') {
+    if (!q._shuffledChoices) {
+      const mapped = q.choices.map((txt, idx) => ({ txt, isCorrect: idx === q.correct }));
+      q._shuffledChoices = shuffle(mapped);
+    }
+    bodyHtml = `<div class="choices-list">` + q._shuffledChoices.map((ch, i) => {
+      let cls = 'choice-btn';
+      if (s.answered) {
+        if (ch.isCorrect) cls += ' correct';
+        else if (s.selectedChoice === i) cls += ' wrong';
+      } else if (s.selectedChoice === i) {
+        cls += ' selected';
+      }
+      return `<button class="${cls}" ${s.answered?'disabled':''} onclick="selectChoice(${i})">${i+1}. ${ch.txt}</button>`;
+    }).join('') + `</div>`;
+  } else if (q.type === 'match') {
+    if (!s.matchState) {
+      s.matchState = {
+        left: shuffle(q.pairs.map((p, idx) => ({ idx, text: p[0] }))),
+        right: shuffle(q.pairs.map((p, idx) => ({ idx, text: p[1] }))),
+        selLeft: null,
+        matched: [],
+        wrongAttempt: false
+      };
+    }
+    const ms = s.matchState;
+    bodyHtml = `
+      <div class="match-grid">
+        <div class="match-col">
+          ${ms.left.map(item => {
+            const isMatched = ms.matched.includes(item.idx);
+            const isSel = ms.selLeft === item.idx;
+            return `<div class="match-item ${isMatched?'matched':''} ${isSel?'selected':''}" onclick="clickMatchLeft(${item.idx})">${item.text}</div>`;
+          }).join('')}
+        </div>
+        <div class="match-col">
+          ${ms.right.map(item => {
+            const isMatched = ms.matched.includes(item.idx);
+            return `<div id="mr-${item.idx}" class="match-item ${isMatched?'matched':''}" onclick="clickMatchRight(${item.idx})">${item.text}</div>`;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  } else if (q.type === 'short') {
+    bodyHtml = `
+      <input type="text" id="short-ans-input" class="text-input" placeholder="정답을 입력하세요..." ${s.answered?'disabled':''} onkeydown="if(event.key==='Enter')submitAnswer()">
+    `;
+  } else if (q.type === 'essay') {
+    bodyHtml = `
+      <textarea id="essay-ans-input" class="essay-input" placeholder="핵심 키워드를 포함해 서술형 답안을 작성하세요..." ${s.answered?'disabled':''}></textarea>
+    `;
+  }
+
+  const savedMemo = state.memos[q.id] || '';
+  container.innerHTML = `
+    <div class="session-box">
+      <div class="session-top">
+        <button class="btn-close" onclick="activeSession=null;render();">✕</button>
+        <div class="session-bar"><div class="session-bar-fill" style="width:${progress}%"></div></div>
+        <span style="font-size:0.85rem; font-weight:800; color:var(--muted);">${s.qIdx + 1}/${s.queue.length}</span>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <span class="q-type-badge">${typeLabel}</span>
+        <span class="source-tag">${q.source}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+
+      ${bodyHtml}
+
+      <div style="margin-top:18px;">
+        ${!s.answered && q.type !== 'match'
+          ? `<button class="btn-primary" onclick="submitAnswer()">정답 확인하기</button>`
+          : s.answered
+            ? `<button class="btn-primary btn-blue" onclick="nextQuestion()">다음 문제 ▶</button>`
+            : `<p style="font-size:0.85rem; color:var(--muted); text-align:center;">왼쪽 항목을 먼저 누른 뒤 오른쪽 짝을 선택하세요.</p>`
+        }
+      </div>
+
+      <div class="feedback-panel" id="fb-panel"></div>
+
+      <div class="memo-section">
+        <button class="memo-toggle" onclick="toggleMemoDrawer()">📝 학습 메모 열기/닫기 ${savedMemo.trim() ? '(작성됨)' : ''}</button>
+        <div class="memo-drawer" id="memo-drawer">
+          <textarea class="memo-textarea" id="memo-input" placeholder="이 문제만의 암기 팁, 교수님 강조 포인트를 메모하세요 (자동 저장)" oninput="saveMemo('${q.id}', this.value)">${savedMemo}</textarea>
+          <div class="memo-saved-msg" id="memo-status"></div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function sSkipCards() {
+  activeSession.phase = 'quiz';
+  render();
+}
+function sStartQuiz() {
+  activeSession.phase = 'quiz';
+  render();
+}
+function selectChoice(i) {
+  if (activeSession.answered) return;
+  activeSession.selectedChoice = i;
+  render();
+}
+
+function clickMatchLeft(idx) {
+  const ms = activeSession.matchState;
+  if (!ms || ms.matched.includes(idx)) return;
+  ms.selLeft = idx;
+  render();
+}
+
+function clickMatchRight(idx) {
+  const ms = activeSession.matchState;
+  if (!ms || ms.matched.includes(idx) || ms.selLeft === null) return;
+  if (ms.selLeft === idx) {
+    ms.matched.push(idx);
+    ms.selLeft = null;
+    if (ms.matched.length === activeSession.queue[activeSession.qIdx].pairs.length) {
+      render();
+      finalizeQuestion(!ms.wrongAttempt, '모든 짝을 정확히 연결했습니다!');
+    } else {
+      render();
+    }
+  } else {
+    ms.wrongAttempt = true;
+    const el = document.getElementById('mr-' + idx);
+    if (el) { el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 350); }
+  }
+}
+
+function normalizeStr(str) {
+  return str.toLowerCase().replace(/[\s\(\)\[\]\-\.,·\/]/g, '');
+}
+
+function gradeEssay(userText, q) {
+  const clean = normalizeStr(userText);
+  const matched = [];
+  const missed = [];
+  q.rubric.forEach(item => {
+    // Extract core tokens from rubric item
+    const tokens = item.split(/[:,\(\)\s\/·]+/).filter(t => t.length >= 2 && !['제1','제2','제1중간숙주','제2중간숙주','원칙1','원칙2','원칙3','원칙4','원칙5','원칙6','원칙7','정의','산출','의미'].includes(t));
+    const hitCount = tokens.filter(tk => clean.includes(normalizeStr(tk))).length;
+    if (hitCount >= Math.max(1, Math.ceil(tokens.length * 0.4))) matched.push(item);
+    else missed.push(item);
+  });
+  const isPass = matched.length >= Math.ceil(q.rubric.length * 0.6);
+  return { isPass, matched, missed };
+}
+
+function submitAnswer() {
+  const s = activeSession;
+  if (s.answered) return;
+  const q = s.queue[s.qIdx];
+
+  if (q.type === 'mc') {
+    if (s.selectedChoice === null) { alert('보기를 선택해주세요!'); return; }
+    const isOk = q._shuffledChoices[s.selectedChoice].isCorrect;
+    finalizeQuestion(isOk, q.exp);
+  } else if (q.type === 'short') {
+    const val = (document.getElementById('short-ans-input')?.value || '').trim();
+    if (!val) { alert('정답을 입력해주세요!'); return; }
+    const normVal = normalizeStr(val);
+    const exactMatch = q.ans.some(a => normalizeStr(a) === normVal);
+    const kwMatch = q.keywords.every(kw => normVal.includes(normalizeStr(kw)));
+    const isOk = exactMatch || kwMatch;
+    finalizeQuestion(isOk, `정답: ${q.ans[0]}\n${q.exp}`);
+  } else if (q.type === 'essay') {
+    const val = (document.getElementById('essay-ans-input')?.value || '').trim();
+    if (!val) { alert('서술형 답안을 작성해주세요!'); return; }
+    const res = gradeEssay(val, q);
+    const rubricHtml = `
+      <div class="essay-rubric">
+        <div><strong>✅ 맞은 핵심:</strong> ${res.matched.length ? res.matched.join(' / ') : '없음'}</div>
+        <div style="margin-top:4px;"><strong>⚠️ 빠진 핵심:</strong> ${res.missed.length ? res.missed.join(' / ') : '모두 포함함!'}</div>
+        <div style="margin-top:6px; border-top:1px solid #ddd; padding-top:6px;"><strong>📘 모범답안:</strong>\n${q.model}</div>
+      </div>
+    `;
+    finalizeQuestion(res.isPass, q.exp, rubricHtml);
+  }
+}
+
+function finalizeQuestion(isOk, detailText, extraHtml = '') {
+  const s = activeSession;
+  const q = s.queue[s.qIdx];
+  s.answered = true;
+  render();
+
+  const fb = document.getElementById('fb-panel');
+  if (isOk) {
+    state.xp += 15;
+    if (!q._retried) s.correctCount++;
+    state.wrongIds = state.wrongIds.filter(id => id !== q.id);
+    saveState();
+    fb.className = 'feedback-panel show ok';
+    fb.innerHTML = `<div class="fb-title">🎉 정답입니다! (+15 XP)</div><div class="fb-detail">${detailText}</div>${extraHtml}`;
+  } else {
+    state.hearts = Math.max(0, state.hearts - 1);
+    if (!state.wrongIds.includes(q.id)) state.wrongIds.push(q.id);
+    // Re-queue wrong question later in the session
+    const retryCopy = { ...q, _retried: true, _shuffledChoices: null };
+    s.queue.push(retryCopy);
+    saveState();
+    fb.className = 'feedback-panel show no';
+    fb.innerHTML = `<div class="fb-title">❌ 아쉽네요! (❤️ -1, 후반부에 다시 출제됩니다)</div><div class="fb-detail">${detailText}</div>${extraHtml}`;
+    if (state.hearts === 0) {
+      setTimeout(() => openHeartModal(), 500);
+    }
+  }
+}
+
+function nextQuestion() {
+  const s = activeSession;
+  if (state.hearts <= 0) { openHeartModal(); return; }
+  s.qIdx++;
+  s.answered = false;
+  s.selectedChoice = null;
+  s.matchState = null;
+  if (s.qIdx >= s.queue.length) {
+    s.phase = 'done';
+  }
+  render();
+}
+
+// ===================== 6. MEMO & HEART MODAL =====================
+function toggleMemoDrawer() {
+  const d = document.getElementById('memo-drawer');
+  if (d) d.classList.toggle('open');
+}
+
+function saveMemo(qid, val) {
+  state.memos[qid] = val;
+  saveState();
+  const st = document.getElementById('memo-status');
+  if (st) st.textContent = '✓ 브라우저에 자동 저장됨';
+}
+
+function openHeartModal() {
+  const q = QUESTIONS[Math.floor(Math.random() * QUESTIONS.length)];
+  const area = document.getElementById('mini-quiz-area');
+  const ansPreview = q.type === 'mc' ? q.choices[q.correct]
+                   : q.type === 'short' ? q.ans[0]
+                   : q.type === 'match' ? `${q.pairs[0][0]} ↔ ${q.pairs[0][1]}`
+                   : q.rubric[0];
+  area.innerHTML = `
+    <div style="font-size:0.8rem; font-weight:800; color:var(--blue-dark); margin-bottom:4px;">💡 10초 핵심 리마인드</div>
+    <div style="font-weight:800; font-size:0.92rem; margin-bottom:6px;">${q.q}</div>
+    <div style="color:var(--green-dark); font-weight:900; font-size:0.9rem;">정답: ${ansPreview}</div>
+  `;
+  document.getElementById('heart-modal').classList.add('open');
+}
+
+function closeHeartModal() {
+  document.getElementById('heart-modal').classList.remove('open');
+}
+
+function instantRefillHearts() {
+  state.hearts = 5;
+  saveState();
+  closeHeartModal();
+  if (activeSession) render();
+}
+
+// Init
+loadState();
+render();
+</script>
+</body>
+</html>
